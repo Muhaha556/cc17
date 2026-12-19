@@ -1,0 +1,1278 @@
+{
+    "sources":  {
+                    "idea1":  {
+                                  "file":  "idea1-energy-saving-assistant.csv",
+                                  "sourceUrl":  "https://gls.egat.co.th/knowledge",
+                                  "rows":  1038
+                              },
+                    "idea2":  {
+                                  "file":  "idea2-electricity-usage-agent.csv",
+                                  "sourceUrl":  "https://labelno5.egat.co.th/home/",
+                                  "rows":  390
+                              },
+                    "idea3":  {
+                                  "file":  "idea3-carbon-footprint.csv",
+                                  "sourceUrl":  "https://gls.egat.co.th/calculator",
+                                  "rows":  158
+                              }
+                },
+    "gridEmissionFactor":  {
+                               "value":  0.475,
+                               "unit":  "kgCO2eq/kWh",
+                               "label":  "ค่าเฉลี่ยประเทศ (GLS)"
+                           },
+    "referenceTariff":  {
+                            "value":  5,
+                            "unit":  "บาท/kWh",
+                            "label":  "อัตราคงที่ที่ฉลากเบอร์ 5 ใช้"
+                        },
+    "fanWatt":  40,
+    "ledWatt":  7,
+    "acOptions":  [
+                      {
+                          "option":  "9000 BTU ไม่ระบุชนิด",
+                          "watt":  2639.295,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  7706.7,
+                          "co2KgPerYear":  3660.7
+                      },
+                      {
+                          "option":  "9000 BTU Fixed Speed ไม่มีดาว",
+                          "watt":  683.371,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1995.4,
+                          "co2KgPerYear":  947.8
+                      },
+                      {
+                          "option":  "9000 BTU Fixed Speed เบอร์ 5 1 ดาว",
+                          "watt":  656.455,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1916.8,
+                          "co2KgPerYear":  910.5
+                      },
+                      {
+                          "option":  "9000 BTU Fixed Speed เบอร์ 5 2 ดาว",
+                          "watt":  632.022,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1845.5,
+                          "co2KgPerYear":  876.6
+                      },
+                      {
+                          "option":  "9000 BTU Fixed Speed เบอร์ 5 3 ดาว",
+                          "watt":  608.931,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1778.1,
+                          "co2KgPerYear":  844.6
+                      },
+                      {
+                          "option":  "9000 BTU Fixed Speed เบอร์ 5 4 ดาว",
+                          "watt":  587.851,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1716.5,
+                          "co2KgPerYear":  815.3
+                      },
+                      {
+                          "option":  "9000 BTU Fixed Speed เบอร์ 5 5 ดาว",
+                          "watt":  567.823,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1658,
+                          "co2KgPerYear":  787.6
+                      },
+                      {
+                          "option":  "9000 BTU Inverter ไม่มีดาว",
+                          "watt":  527.55,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1540.4,
+                          "co2KgPerYear":  731.7
+                      },
+                      {
+                          "option":  "9000 BTU Inverter เบอร์ 5 1 ดาว",
+                          "watt":  484.914,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1415.9,
+                          "co2KgPerYear":  672.6
+                      },
+                      {
+                          "option":  "9000 BTU Inverter เบอร์ 5 2 ดาว",
+                          "watt":  448.654,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1310.1,
+                          "co2KgPerYear":  622.3
+                      },
+                      {
+                          "option":  "9000 BTU Inverter เบอร์ 5 3 ดาว",
+                          "watt":  417.44,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1218.9,
+                          "co2KgPerYear":  579
+                      },
+                      {
+                          "option":  "9000 BTU Inverter เบอร์ 5 4 ดาว",
+                          "watt":  390.286,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1139.6,
+                          "co2KgPerYear":  541.3
+                      },
+                      {
+                          "option":  "9000 BTU Inverter เบอร์ 5 5 ดาว",
+                          "watt":  366.45,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1070,
+                          "co2KgPerYear":  508.3
+                      },
+                      {
+                          "option":  "12000 BTU ไม่ระบุชนิด",
+                          "watt":  3519.06,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  10275.7,
+                          "co2KgPerYear":  4880.9
+                      },
+                      {
+                          "option":  "12000 BTU Fixed Speed ไม่มีดาว",
+                          "watt":  911.162,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2660.6,
+                          "co2KgPerYear":  1263.8
+                      },
+                      {
+                          "option":  "12000 BTU Fixed Speed เบอร์ 5 1 ดาว",
+                          "watt":  875.274,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2555.8,
+                          "co2KgPerYear":  1214
+                      },
+                      {
+                          "option":  "12000 BTU Fixed Speed เบอร์ 5 2 ดาว",
+                          "watt":  842.697,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2460.7,
+                          "co2KgPerYear":  1168.8
+                      },
+                      {
+                          "option":  "12000 BTU Fixed Speed เบอร์ 5 3 ดาว",
+                          "watt":  811.908,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2370.8,
+                          "co2KgPerYear":  1126.1
+                      },
+                      {
+                          "option":  "12000 BTU Fixed Speed เบอร์ 5 4 ดาว",
+                          "watt":  783.801,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2288.7,
+                          "co2KgPerYear":  1087.1
+                      },
+                      {
+                          "option":  "12000 BTU Fixed Speed เบอร์ 5 5 ดาว",
+                          "watt":  757.098,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2210.7,
+                          "co2KgPerYear":  1050.1
+                      },
+                      {
+                          "option":  "12000 BTU Inverter ไม่มีดาว",
+                          "watt":  703.4,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2053.9,
+                          "co2KgPerYear":  975.6
+                      },
+                      {
+                          "option":  "12000 BTU Inverter เบอร์ 5 1 ดาว",
+                          "watt":  646.552,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1887.9,
+                          "co2KgPerYear":  896.8
+                      },
+                      {
+                          "option":  "12000 BTU Inverter เบอร์ 5 2 ดาว",
+                          "watt":  598.205,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1746.8,
+                          "co2KgPerYear":  829.7
+                      },
+                      {
+                          "option":  "12000 BTU Inverter เบอร์ 5 3 ดาว",
+                          "watt":  556.586,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1625.2,
+                          "co2KgPerYear":  772
+                      },
+                      {
+                          "option":  "12000 BTU Inverter เบอร์ 5 4 ดาว",
+                          "watt":  520.382,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1519.5,
+                          "co2KgPerYear":  721.8
+                      },
+                      {
+                          "option":  "12000 BTU Inverter เบอร์ 5 5 ดาว",
+                          "watt":  488.599,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1426.7,
+                          "co2KgPerYear":  677.7
+                      },
+                      {
+                          "option":  "15000 BTU ไม่ระบุชนิด",
+                          "watt":  4398.825,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  12844.6,
+                          "co2KgPerYear":  6101.2
+                      },
+                      {
+                          "option":  "15000 BTU Fixed Speed ไม่มีดาว",
+                          "watt":  1138.952,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3325.7,
+                          "co2KgPerYear":  1579.7
+                      },
+                      {
+                          "option":  "15000 BTU Fixed Speed เบอร์ 5 1 ดาว",
+                          "watt":  1094.092,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3194.7,
+                          "co2KgPerYear":  1517.5
+                      },
+                      {
+                          "option":  "15000 BTU Fixed Speed เบอร์ 5 2 ดาว",
+                          "watt":  1053.371,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3075.8,
+                          "co2KgPerYear":  1461
+                      },
+                      {
+                          "option":  "15000 BTU Fixed Speed เบอร์ 5 3 ดาว",
+                          "watt":  1014.885,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2963.5,
+                          "co2KgPerYear":  1407.6
+                      },
+                      {
+                          "option":  "15000 BTU Fixed Speed เบอร์ 5 4 ดาว",
+                          "watt":  979.752,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2860.9,
+                          "co2KgPerYear":  1358.9
+                      },
+                      {
+                          "option":  "15000 BTU Fixed Speed เบอร์ 5 5 ดาว",
+                          "watt":  946.372,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2763.4,
+                          "co2KgPerYear":  1312.6
+                      },
+                      {
+                          "option":  "15000 BTU Inverter ไม่มีดาว",
+                          "watt":  879.25,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2567.4,
+                          "co2KgPerYear":  1219.5
+                      },
+                      {
+                          "option":  "15000 BTU Inverter เบอร์ 5 1 ดาว",
+                          "watt":  808.19,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2359.9,
+                          "co2KgPerYear":  1121
+                      },
+                      {
+                          "option":  "15000 BTU Inverter เบอร์ 5 2 ดาว",
+                          "watt":  747.757,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2183.5,
+                          "co2KgPerYear":  1037.1
+                      },
+                      {
+                          "option":  "15000 BTU Inverter เบอร์ 5 3 ดาว",
+                          "watt":  695.733,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2031.5,
+                          "co2KgPerYear":  965
+                      },
+                      {
+                          "option":  "15000 BTU Inverter เบอร์ 5 4 ดาว",
+                          "watt":  650.477,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1899.4,
+                          "co2KgPerYear":  902.2
+                      },
+                      {
+                          "option":  "15000 BTU Inverter เบอร์ 5 5 ดาว",
+                          "watt":  610.749,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  1783.4,
+                          "co2KgPerYear":  847.1
+                      },
+                      {
+                          "option":  "18000 BTU ไม่ระบุชนิด",
+                          "watt":  5278.59,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  15413.5,
+                          "co2KgPerYear":  7321.4
+                      },
+                      {
+                          "option":  "18000 BTU Fixed Speed ไม่มีดาว",
+                          "watt":  1366.743,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3990.9,
+                          "co2KgPerYear":  1895.7
+                      },
+                      {
+                          "option":  "18000 BTU Fixed Speed เบอร์ 5 1 ดาว",
+                          "watt":  1312.91,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3833.7,
+                          "co2KgPerYear":  1821
+                      },
+                      {
+                          "option":  "18000 BTU Fixed Speed เบอร์ 5 2 ดาว",
+                          "watt":  1264.045,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3691,
+                          "co2KgPerYear":  1753.2
+                      },
+                      {
+                          "option":  "18000 BTU Fixed Speed เบอร์ 5 3 ดาว",
+                          "watt":  1217.862,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3556.2,
+                          "co2KgPerYear":  1689.2
+                      },
+                      {
+                          "option":  "18000 BTU Fixed Speed เบอร์ 5 4 ดาว",
+                          "watt":  1175.702,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3433,
+                          "co2KgPerYear":  1630.7
+                      },
+                      {
+                          "option":  "18000 BTU Fixed Speed เบอร์ 5 5 ดาว",
+                          "watt":  1135.647,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3316.1,
+                          "co2KgPerYear":  1575.1
+                      },
+                      {
+                          "option":  "18000 BTU Inverter ไม่มีดาว",
+                          "watt":  1055.1,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3080.9,
+                          "co2KgPerYear":  1463.4
+                      },
+                      {
+                          "option":  "18000 BTU Inverter เบอร์ 5 1 ดาว",
+                          "watt":  969.828,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2831.9,
+                          "co2KgPerYear":  1345.2
+                      },
+                      {
+                          "option":  "18000 BTU Inverter เบอร์ 5 2 ดาว",
+                          "watt":  897.308,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2620.1,
+                          "co2KgPerYear":  1244.6
+                      },
+                      {
+                          "option":  "18000 BTU Inverter เบอร์ 5 3 ดาว",
+                          "watt":  834.879,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2437.8,
+                          "co2KgPerYear":  1158
+                      },
+                      {
+                          "option":  "18000 BTU Inverter เบอร์ 5 4 ดาว",
+                          "watt":  780.572,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2279.3,
+                          "co2KgPerYear":  1082.7
+                      },
+                      {
+                          "option":  "18000 BTU Inverter เบอร์ 5 5 ดาว",
+                          "watt":  732.899,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2140.1,
+                          "co2KgPerYear":  1016.5
+                      },
+                      {
+                          "option":  "21000 BTU ไม่ระบุชนิด",
+                          "watt":  6158.355,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  17982.4,
+                          "co2KgPerYear":  8541.6
+                      },
+                      {
+                          "option":  "21000 BTU Fixed Speed ไม่มีดาว",
+                          "watt":  1594.533,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4656,
+                          "co2KgPerYear":  2211.6
+                      },
+                      {
+                          "option":  "21000 BTU Fixed Speed เบอร์ 5 1 ดาว",
+                          "watt":  1531.729,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4472.6,
+                          "co2KgPerYear":  2124.5
+                      },
+                      {
+                          "option":  "21000 BTU Fixed Speed เบอร์ 5 2 ดาว",
+                          "watt":  1474.719,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4306.2,
+                          "co2KgPerYear":  2045.4
+                      },
+                      {
+                          "option":  "21000 BTU Fixed Speed เบอร์ 5 3 ดาว",
+                          "watt":  1420.839,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4148.8,
+                          "co2KgPerYear":  1970.7
+                      },
+                      {
+                          "option":  "21000 BTU Fixed Speed เบอร์ 5 4 ดาว",
+                          "watt":  1371.653,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4005.2,
+                          "co2KgPerYear":  1902.5
+                      },
+                      {
+                          "option":  "21000 BTU Fixed Speed เบอร์ 5 5 ดาว",
+                          "watt":  1324.921,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3868.8,
+                          "co2KgPerYear":  1837.7
+                      },
+                      {
+                          "option":  "21000 BTU Inverter ไม่มีดาว",
+                          "watt":  1230.95,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3594.4,
+                          "co2KgPerYear":  1707.3
+                      },
+                      {
+                          "option":  "21000 BTU Inverter เบอร์ 5 1 ดาว",
+                          "watt":  1131.466,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3303.9,
+                          "co2KgPerYear":  1569.3
+                      },
+                      {
+                          "option":  "21000 BTU Inverter เบอร์ 5 2 ดาว",
+                          "watt":  1046.859,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3056.8,
+                          "co2KgPerYear":  1452
+                      },
+                      {
+                          "option":  "21000 BTU Inverter เบอร์ 5 3 ดาว",
+                          "watt":  974.026,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2844.2,
+                          "co2KgPerYear":  1351
+                      },
+                      {
+                          "option":  "21000 BTU Inverter เบอร์ 5 4 ดาว",
+                          "watt":  910.668,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2659.2,
+                          "co2KgPerYear":  1263.1
+                      },
+                      {
+                          "option":  "21000 BTU Inverter เบอร์ 5 5 ดาว",
+                          "watt":  855.049,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2496.7,
+                          "co2KgPerYear":  1186
+                      },
+                      {
+                          "option":  "24000 BTU ไม่ระบุชนิด",
+                          "watt":  7038.12,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  20551.3,
+                          "co2KgPerYear":  9761.9
+                      },
+                      {
+                          "option":  "24000 BTU Fixed Speed ไม่มีดาว",
+                          "watt":  1822.323,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5321.2,
+                          "co2KgPerYear":  2527.6
+                      },
+                      {
+                          "option":  "24000 BTU Fixed Speed เบอร์ 5 1 ดาว",
+                          "watt":  1750.547,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5111.6,
+                          "co2KgPerYear":  2428
+                      },
+                      {
+                          "option":  "24000 BTU Fixed Speed เบอร์ 5 2 ดาว",
+                          "watt":  1685.393,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4921.3,
+                          "co2KgPerYear":  2337.6
+                      },
+                      {
+                          "option":  "24000 BTU Fixed Speed เบอร์ 5 3 ดาว",
+                          "watt":  1623.816,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4741.5,
+                          "co2KgPerYear":  2252.2
+                      },
+                      {
+                          "option":  "24000 BTU Fixed Speed เบอร์ 5 4 ดาว",
+                          "watt":  1567.603,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4577.4,
+                          "co2KgPerYear":  2174.3
+                      },
+                      {
+                          "option":  "24000 BTU Fixed Speed เบอร์ 5 5 ดาว",
+                          "watt":  1514.196,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4421.5,
+                          "co2KgPerYear":  2100.2
+                      },
+                      {
+                          "option":  "24000 BTU Inverter ไม่มีดาว",
+                          "watt":  1406.8,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4107.9,
+                          "co2KgPerYear":  1951.2
+                      },
+                      {
+                          "option":  "24000 BTU Inverter เบอร์ 5 1 ดาว",
+                          "watt":  1293.103,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3775.9,
+                          "co2KgPerYear":  1793.5
+                      },
+                      {
+                          "option":  "24000 BTU Inverter เบอร์ 5 2 ดาว",
+                          "watt":  1196.411,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3493.5,
+                          "co2KgPerYear":  1659.4
+                      },
+                      {
+                          "option":  "24000 BTU Inverter เบอร์ 5 3 ดาว",
+                          "watt":  1113.173,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3250.5,
+                          "co2KgPerYear":  1544
+                      },
+                      {
+                          "option":  "24000 BTU Inverter เบอร์ 5 4 ดาว",
+                          "watt":  1040.763,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  3039,
+                          "co2KgPerYear":  1443.5
+                      },
+                      {
+                          "option":  "24000 BTU Inverter เบอร์ 5 5 ดาว",
+                          "watt":  977.199,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  2853.4,
+                          "co2KgPerYear":  1355.4
+                      },
+                      {
+                          "option":  "30000 BTU ไม่ระบุชนิด",
+                          "watt":  8797.65,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  25689.1,
+                          "co2KgPerYear":  12202.3
+                      },
+                      {
+                          "option":  "30000 BTU Fixed Speed ไม่มีดาว",
+                          "watt":  2388.535,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6974.5,
+                          "co2KgPerYear":  3312.9
+                      },
+                      {
+                          "option":  "30000 BTU Fixed Speed เบอร์ 5 1 ดาว",
+                          "watt":  2284.844,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6671.7,
+                          "co2KgPerYear":  3169.1
+                      },
+                      {
+                          "option":  "30000 BTU Fixed Speed เบอร์ 5 2 ดาว",
+                          "watt":  2189.781,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6394.2,
+                          "co2KgPerYear":  3037.2
+                      },
+                      {
+                          "option":  "30000 BTU Fixed Speed เบอร์ 5 3 ดาว",
+                          "watt":  2103.787,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6143.1,
+                          "co2KgPerYear":  2918
+                      },
+                      {
+                          "option":  "30000 BTU Fixed Speed เบอร์ 5 4 ดาว",
+                          "watt":  2022.927,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5906.9,
+                          "co2KgPerYear":  2805.8
+                      },
+                      {
+                          "option":  "30000 BTU Fixed Speed เบอร์ 5 5 ดาว",
+                          "watt":  1948.052,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5688.3,
+                          "co2KgPerYear":  2701.9
+                      },
+                      {
+                          "option":  "30000 BTU Inverter ไม่มีดาว",
+                          "watt":  1870.324,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5461.3,
+                          "co2KgPerYear":  2594.1
+                      },
+                      {
+                          "option":  "30000 BTU Inverter เบอร์ 5 1 ดาว",
+                          "watt":  1748.252,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5104.9,
+                          "co2KgPerYear":  2424.8
+                      },
+                      {
+                          "option":  "30000 BTU Inverter เบอร์ 5 2 ดาว",
+                          "watt":  1641.138,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4792.1,
+                          "co2KgPerYear":  2276.3
+                      },
+                      {
+                          "option":  "30000 BTU Inverter เบอร์ 5 3 ดาว",
+                          "watt":  1547.189,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4517.8,
+                          "co2KgPerYear":  2146
+                      },
+                      {
+                          "option":  "30000 BTU Inverter เบอร์ 5 4 ดาว",
+                          "watt":  1462.701,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4271.1,
+                          "co2KgPerYear":  2028.8
+                      },
+                      {
+                          "option":  "30000 BTU Inverter เบอร์ 5 5 ดาว",
+                          "watt":  1386.963,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4049.9,
+                          "co2KgPerYear":  1923.7
+                      },
+                      {
+                          "option":  "33000 BTU ไม่ระบุชนิด",
+                          "watt":  9677.415,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  28258.1,
+                          "co2KgPerYear":  13422.6
+                      },
+                      {
+                          "option":  "33000 BTU Fixed Speed ไม่มีดาว",
+                          "watt":  2627.389,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  7672,
+                          "co2KgPerYear":  3644.2
+                      },
+                      {
+                          "option":  "33000 BTU Fixed Speed เบอร์ 5 1 ดาว",
+                          "watt":  2513.328,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  7338.9,
+                          "co2KgPerYear":  3486
+                      },
+                      {
+                          "option":  "33000 BTU Fixed Speed เบอร์ 5 2 ดาว",
+                          "watt":  2408.759,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  7033.6,
+                          "co2KgPerYear":  3340.9
+                      },
+                      {
+                          "option":  "33000 BTU Fixed Speed เบอร์ 5 3 ดาว",
+                          "watt":  2314.165,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6757.4,
+                          "co2KgPerYear":  3209.7
+                      },
+                      {
+                          "option":  "33000 BTU Fixed Speed เบอร์ 5 4 ดาว",
+                          "watt":  2225.219,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6497.6,
+                          "co2KgPerYear":  3086.4
+                      },
+                      {
+                          "option":  "33000 BTU Fixed Speed เบอร์ 5 5 ดาว",
+                          "watt":  2142.857,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6257.1,
+                          "co2KgPerYear":  2972.1
+                      },
+                      {
+                          "option":  "33000 BTU Inverter ไม่มีดาว",
+                          "watt":  2057.357,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6007.5,
+                          "co2KgPerYear":  2853.6
+                      },
+                      {
+                          "option":  "33000 BTU Inverter เบอร์ 5 1 ดาว",
+                          "watt":  1923.077,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5615.4,
+                          "co2KgPerYear":  2667.3
+                      },
+                      {
+                          "option":  "33000 BTU Inverter เบอร์ 5 2 ดาว",
+                          "watt":  1805.252,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5271.3,
+                          "co2KgPerYear":  2503.9
+                      },
+                      {
+                          "option":  "33000 BTU Inverter เบอร์ 5 3 ดาว",
+                          "watt":  1701.908,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4969.6,
+                          "co2KgPerYear":  2360.5
+                      },
+                      {
+                          "option":  "33000 BTU Inverter เบอร์ 5 4 ดาว",
+                          "watt":  1608.971,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4698.2,
+                          "co2KgPerYear":  2231.6
+                      },
+                      {
+                          "option":  "33000 BTU Inverter เบอร์ 5 5 ดาว",
+                          "watt":  1525.659,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4454.9,
+                          "co2KgPerYear":  2116.1
+                      },
+                      {
+                          "option":  "36000 BTU ไม่ระบุชนิด",
+                          "watt":  10557.18,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  30827,
+                          "co2KgPerYear":  14642.8
+                      },
+                      {
+                          "option":  "36000 BTU Fixed Speed ไม่มีดาว",
+                          "watt":  2866.242,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  8369.4,
+                          "co2KgPerYear":  3975.5
+                      },
+                      {
+                          "option":  "36000 BTU Fixed Speed เบอร์ 5 1 ดาว",
+                          "watt":  2741.813,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  8006.1,
+                          "co2KgPerYear":  3802.9
+                      },
+                      {
+                          "option":  "36000 BTU Fixed Speed เบอร์ 5 2 ดาว",
+                          "watt":  2627.737,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  7673,
+                          "co2KgPerYear":  3644.7
+                      },
+                      {
+                          "option":  "36000 BTU Fixed Speed เบอร์ 5 3 ดาว",
+                          "watt":  2524.544,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  7371.7,
+                          "co2KgPerYear":  3501.5
+                      },
+                      {
+                          "option":  "36000 BTU Fixed Speed เบอร์ 5 4 ดาว",
+                          "watt":  2427.512,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  7088.3,
+                          "co2KgPerYear":  3367
+                      },
+                      {
+                          "option":  "36000 BTU Fixed Speed เบอร์ 5 5 ดาว",
+                          "watt":  2337.662,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6826,
+                          "co2KgPerYear":  3242.3
+                      },
+                      {
+                          "option":  "36000 BTU Inverter ไม่มีดาว",
+                          "watt":  2244.389,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6553.6,
+                          "co2KgPerYear":  3113
+                      },
+                      {
+                          "option":  "36000 BTU Inverter เบอร์ 5 1 ดาว",
+                          "watt":  2097.902,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6125.9,
+                          "co2KgPerYear":  2909.8
+                      },
+                      {
+                          "option":  "36000 BTU Inverter เบอร์ 5 2 ดาว",
+                          "watt":  1969.365,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5750.5,
+                          "co2KgPerYear":  2731.5
+                      },
+                      {
+                          "option":  "36000 BTU Inverter เบอร์ 5 3 ดาว",
+                          "watt":  1856.627,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5421.4,
+                          "co2KgPerYear":  2575.1
+                      },
+                      {
+                          "option":  "36000 BTU Inverter เบอร์ 5 4 ดาว",
+                          "watt":  1755.241,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5125.3,
+                          "co2KgPerYear":  2434.5
+                      },
+                      {
+                          "option":  "36000 BTU Inverter เบอร์ 5 5 ดาว",
+                          "watt":  1664.355,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  4859.9,
+                          "co2KgPerYear":  2308.5
+                      },
+                      {
+                          "option":  "39000 BTU ไม่ระบุชนิด",
+                          "watt":  11436.945,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  33395.9,
+                          "co2KgPerYear":  15863
+                      },
+                      {
+                          "option":  "39000 BTU Fixed Speed ไม่มีดาว",
+                          "watt":  3105.096,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  9066.9,
+                          "co2KgPerYear":  4306.8
+                      },
+                      {
+                          "option":  "39000 BTU Fixed Speed เบอร์ 5 1 ดาว",
+                          "watt":  2970.297,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  8673.3,
+                          "co2KgPerYear":  4119.8
+                      },
+                      {
+                          "option":  "39000 BTU Fixed Speed เบอร์ 5 2 ดาว",
+                          "watt":  2846.715,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  8312.4,
+                          "co2KgPerYear":  3948.4
+                      },
+                      {
+                          "option":  "39000 BTU Fixed Speed เบอร์ 5 3 ดาว",
+                          "watt":  2734.923,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  7986,
+                          "co2KgPerYear":  3793.3
+                      },
+                      {
+                          "option":  "39000 BTU Fixed Speed เบอร์ 5 4 ดาว",
+                          "watt":  2629.804,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  7679,
+                          "co2KgPerYear":  3647.5
+                      },
+                      {
+                          "option":  "39000 BTU Fixed Speed เบอร์ 5 5 ดาว",
+                          "watt":  2532.468,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  7394.8,
+                          "co2KgPerYear":  3512.5
+                      },
+                      {
+                          "option":  "39000 BTU Inverter ไม่มีดาว",
+                          "watt":  2431.421,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  7099.7,
+                          "co2KgPerYear":  3372.4
+                      },
+                      {
+                          "option":  "39000 BTU Inverter เบอร์ 5 1 ดาว",
+                          "watt":  2272.727,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6636.4,
+                          "co2KgPerYear":  3152.3
+                      },
+                      {
+                          "option":  "39000 BTU Inverter เบอร์ 5 2 ดาว",
+                          "watt":  2133.479,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  6229.8,
+                          "co2KgPerYear":  2959.1
+                      },
+                      {
+                          "option":  "39000 BTU Inverter เบอร์ 5 3 ดาว",
+                          "watt":  2011.346,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5873.1,
+                          "co2KgPerYear":  2789.7
+                      },
+                      {
+                          "option":  "39000 BTU Inverter เบอร์ 5 4 ดาว",
+                          "watt":  1901.511,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5552.4,
+                          "co2KgPerYear":  2637.4
+                      },
+                      {
+                          "option":  "39000 BTU Inverter เบอร์ 5 5 ดาว",
+                          "watt":  1803.051,
+                          "hoursPerDay":  8,
+                          "kwhPerYear":  5264.9,
+                          "co2KgPerYear":  2500.8
+                      }
+                  ],
+    "acUpgrades":  [
+                       {
+                           "currentOption":  "9000 BTU Inverter ไม่มีดาว",
+                           "label5Model":  "MITSUBISHI HEAVY SRK25ZSXS-W1/SRC25ZSXS-W1",
+                           "wattEach":  527.55,
+                           "sampleCount":  7,
+                           "avgKwhYearNow":  827.8,
+                           "avgKwhYearSaving":  284.8,
+                           "avgBahtYearSaving":  1423.7,
+                           "avgCo2YearSaving":  135.3
+                       },
+                       {
+                           "currentOption":  "9000 BTU Fixed Speed ไม่มีดาว",
+                           "label5Model":  "MITSUBISHI HEAVY SRK25ZSXS-W1/SRC25ZSXS-W1",
+                           "wattEach":  683.37,
+                           "sampleCount":  9,
+                           "avgKwhYearNow":  1525.9,
+                           "avgKwhYearSaving":  753.2,
+                           "avgBahtYearSaving":  3766,
+                           "avgCo2YearSaving":  357.8
+                       },
+                       {
+                           "currentOption":  "12000 BTU Inverter ไม่มีดาว",
+                           "label5Model":  "MITSUBISHI HEAVY SRK13ZSXS-WF1/SRC13ZSXS-W1",
+                           "wattEach":  703.4,
+                           "sampleCount":  12,
+                           "avgKwhYearNow":  1685.5,
+                           "avgKwhYearSaving":  586,
+                           "avgBahtYearSaving":  2929.9,
+                           "avgCo2YearSaving":  278.3
+                       },
+                       {
+                           "currentOption":  "12000 BTU Fixed Speed ไม่มีดาว",
+                           "label5Model":  "MITSUBISHI HEAVY SRK13ZSXS-WF1/SRC13ZSXS-W1",
+                           "wattEach":  911.16,
+                           "sampleCount":  9,
+                           "avgKwhYearNow":  1739.5,
+                           "avgKwhYearSaving":  863.7,
+                           "avgBahtYearSaving":  4318.4,
+                           "avgCo2YearSaving":  410.2
+                       },
+                       {
+                           "currentOption":  "18000 BTU Inverter ไม่มีดาว",
+                           "label5Model":  "MITSUBISHI ELECTRIC MSY-AW18VF2-TH1/MUY-AW18VF2-TH1",
+                           "wattEach":  1055.1,
+                           "sampleCount":  4,
+                           "avgKwhYearNow":  2811.9,
+                           "avgKwhYearSaving":  927.7,
+                           "avgBahtYearSaving":  4638.5,
+                           "avgCo2YearSaving":  440.6
+                       },
+                       {
+                           "currentOption":  "24000 BTU Inverter ไม่มีดาว",
+                           "label5Model":  "SAIJO DENKI SJ-W25L-D-DTGP1/SJ-C25L-D-DTGP1",
+                           "wattEach":  1406.8,
+                           "sampleCount":  2,
+                           "avgKwhYearNow":  2786.4,
+                           "avgKwhYearSaving":  661.4,
+                           "avgBahtYearSaving":  3307.5,
+                           "avgCo2YearSaving":  314.2
+                       },
+                       {
+                           "currentOption":  "24000 BTU Fixed Speed ไม่มีดาว",
+                           "label5Model":  "SAIJO DENKI SJ-W25L-D-DTGP1/SJ-C25L-D-DTGP1",
+                           "wattEach":  1822.32,
+                           "sampleCount":  3,
+                           "avgKwhYearNow":  3590.8,
+                           "avgKwhYearSaving":  1474.9,
+                           "avgBahtYearSaving":  7374.7,
+                           "avgCo2YearSaving":  700.6
+                       }
+                   ],
+    "knowledgeTips":  [
+                          {
+                              "title":  "สู้ร้อนปีนี้ ชวนคนไทยล้างแอร์ ช่วยลดค่าไฟฟ้า",
+                              "excerpt":  "ความร้อนอบอ้าวที่เราต้องเผชิญในแต่ละวัน ทำให้หลายคนอดใจไม่ไหวที่จะต้องเปิดเครื่องปรับอากาศ หรือแอร์ เพื่อให้อากาศภายในห้องเย็นสบายขึ้น ซึ่งแอร์ถือเป็นเครื่องใช้ไฟฟ้าประเภทหนึ่งที่กินไฟมากเป็นอันดับต้น ๆ และยิ่งอากาศร้อน คอมเพรสเซอร์ซึ่งเป็นหัวใจหลักในการทำความเย็นยิ่งต้องทำงานหนั...",
+                              "url":  "https://www.egat.co.th/home/20230511-art01/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "electricity_bill",
+                                             "renewable",
+                                             "carbon_climate"
+                                         ]
+                          },
+                          {
+                              "title":  "แอร์ ประหยัดไฟฟ้าเบอร์ 5 ดาวยิ่งมาก ยิ่งประหยัดไฟ",
+                              "excerpt":  "แอร์ ประหยัดไฟฟ้าเบอร์ 5 ดาวยิ่งมาก ยิ่งประหยัดไฟ รู้หรือไม่ หากเลือกใช้แอร์หรือเครื่องปรับอากาศที่มีฉลากประหยัดไฟฟ้าเบอร์ 5 ติดดาว จะช่วยประหยัดเงินค่าไฟฟ้าได้มากขึ้น ค่าไฟฟ้าตามระดับประสิทธิภาพ เบอร์ 5 917.12 บาท/เดือน เบอร์ 5 ★ 850.90 บาท/เดือน เบอร์ 5 ★★ 793.60 บาท/เดือน เบอร...",
+                              "url":  "https://www.egat.co.th/home/save-energy-for-all-20220503/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "renewable"
+                                         ]
+                          },
+                          {
+                              "title":  "“ผ้าม่าน” ก็มีฉลากประหยัดไฟฟ้าเบอร์ 5",
+                              "excerpt":  "“ผ้าม่าน” ก็มีฉลากประหยัดไฟฟ้าเบอร์ 5 รู้หรือไม่ นอกจากเครื่องใช้ไฟฟ้าที่มีฉลากประหยัดไฟฟ้าเบอร์ 5 ที่การันตีประสิทธิภาพการประหยัดไฟแล้ว รู้หรือไม่ว่าผ้าม่านก็มีฉลากประหยัดไฟฟ้าเบอร์ 5 เหมือนกัน “ผ้าม่านเบอร์ 5” มีคุณสมบัติในการช่วยป้องกันแสงแดดและความร้อน ลดอุณหภูมิความร้อนจากภา...",
+                              "url":  "https://www.egat.co.th/home/save-energy-for-all-20230718/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "nuclear"
+                                         ]
+                          },
+                          {
+                              "title":  "📢 ENGY อยากเล่า ⚡ เปิดแอร์อย่างไร ให้เย็นชื่นใจ เห็นค่าไฟแล้วไม่หนาว",
+                              "excerpt":  "ENGY อยากเล่า \" เปิดแอร์อย่างไร ให้เย็นชื่นใจ เห็นค่าไฟแล้วไม่หนาว \" เปิดแอร์ที่อุณหภูมิ 26-27 องศาเซลเซียส พร้อมเปิดพัดลมควบคู่กัน พัดลมช่วยเพิ่มความเร็วลม ระบายความร้อนออกจากร่างกาย ทำให้เย็นสบาย โดยไม่ต้องลดอุณหภูมิแอร์ เพราะการปรับลดอุณหภูมิลง 1 องศา ทำให้กินไฟมากขึ้นถึง 10% ...",
+                              "url":  "https://gls.egat.co.th/knowledge/72",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "renewable"
+                                         ]
+                          },
+                          {
+                              "title":  "❄ \" เปิดแอร์อย่างไร ให้เย็นชื่นใจ เห็นค่าไฟแล้วไม่หนาว \" ✨",
+                              "excerpt":  "\" เปิดแอร์อย่างไร ให้เย็นชื่นใจ เห็นค่าไฟแล้วไม่หนาว \" เปิดแอร์ที่อุณหภูมิ 26-27 องศาเซลเซียส พร้อมเปิดพัดลมควบคู่กัน พัดลมช่วยเพิ่มความเร็วลม ระบายความร้อนออกจากร่างกาย ทำให้เย็นสบาย โดยไม่ต้องลดอุณหภูมิแอร์ เพราะการปรับลดอุณหภูมิลง 1 องศา ทำให้กินไฟมากขึ้นถึง 10% แค่นี้! ก็ช่วย...",
+                              "url":  "https://gls.egat.co.th/knowledge/56",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "renewable"
+                                         ]
+                          },
+                          {
+                              "title":  "พัดลม ประหยัดไฟฟ้าเบอร์ 5 ดาวยิ่งมาก ยิ่งประหยัดไฟ",
+                              "excerpt":  "พัดลม ประหยัดไฟฟ้าเบอร์ 5 ดาวยิ่งมาก ยิ่งประหยัดไฟ รู้หรือไม่ หากเลือกใช้พัดลมที่มีฉลากประหยัดไฟฟ้าเบอร์ 5 ติดดาว จะช่วยประหยัดเงินค่าไฟฟ้าได้มากขึ้น ค่าไฟฟ้าตามระดับประสิทธิภาพ เบอร์ 5 45.33 บาท/เดือน เบอร์ 5 ★ 42.09 บาท/เดือน เบอร์ 5 ★★ 39.28 บาท/เดือน เบอร์ 5 ★★★ 36.83 บาท/เดื...",
+                              "url":  "https://www.egat.co.th/home/save-energy-for-all-20220524/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "renewable"
+                                         ]
+                          },
+                          {
+                              "title":  "กฟผ. ชวนคนไทยลดใช้พลังงาน “ล้างแอร์ฟรี-ส่วนลดเบอร์ 5” รับมือวิกฤตพลังงาน",
+                              "excerpt":  "กฟผ. ชวนคนไทยลดใช้พลังงาน “ล้างแอร์ฟรี-ส่วนลดเบอร์ 5” รับมือวิกฤตพลังงาน 23 March 2022 กฟผ. เตรียมเปิดลงทะเบียน “ล้างแอร์ฟรี – ส่วนลดเครื่องใช้ไฟฟ้าเบอร์ 5” รวม 20,000 สิทธิ์ เริ่ม เม.ย. นี้ ชวนคนไทยร่วมใจประหยัดพลังงานรับมือวิกฤตราคาพลังงานขาขึ้น นายสุทธิพงษ์ เฉลิมเกียรติ ผู้ช่ว...",
+                              "url":  "https://www.egat.co.th/home/20220323-pre01/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "carbon_climate"
+                                         ]
+                          },
+                          {
+                              "title":  "6 ทริคประหยัดไฟง่าย ๆ ในหน้าร้อน",
+                              "excerpt":  "6 ทริคประหยัดไฟง่าย ๆ ในหน้าร้อน 6 ทริคประหยัดไฟง่าย ๆ ในหน้าร้อน – ล้างแอร์เป็นประจำทุก 6 เดือน – ใช้หลอดไฟ LED มีอายุการใช้งานนาน แถมกินไฟน้อยกว่า – ปิดไฟในห้องที่ไม่ใช้งาน – ถอดปลั๊กเครื่องใช้ไฟฟ้าเมื่อไม่ใช้งาน – จัดระเบียบตู้เย็น ไม่ให้ใส่ของแน่นจนเกินไป – เปิดแอร์ 26 องศาพร...",
+                              "url":  "https://www.egat.co.th/home/save-energy-for-all-20230407/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "renewable"
+                                         ]
+                          },
+                          {
+                              "title":  "เสริมเกราะปกป้องความร้อนให้บ้านของทุกคนด้วย ผลิตภัณฑ์ที่ติดฉลากเบอร์ 5",
+                              "excerpt":  "หยุดความ HOT ไว้เท่านี้ มาเสริมเกราะปกป้องความร้อนให้บ้านของทุกคนด้วย ผลิตภัณฑ์ที่ติด หน้าร้อนนี้ น้องเอ็นจี้ขอแนะนำวิธีไล่ความร้อนออกจากบ้านทุกคนได้ง่าย ๆ 1. เสริมเกราะให้บ้านด้วยผลิตภัณฑ์ที่ติดฉลากเบอร์ 5 เช่น ฉนวนใยแก้ว หลังคา ฟิล์มกรองแสง และม่าน 2. วางตู้เย็นห่างจากผนัง 10 -...",
+                              "url":  "https://gls.egat.co.th/knowledge/149",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "renewable"
+                                         ]
+                          },
+                          {
+                              "title":  "“เปลี่ยนฤดูร้อน เป็นฤดูรัก(ษ์)” กฟผ. มอบส่วนลดค่าล้างแอร์ 15,000 สิทธิ์ ร่วมกับห้างสรรพสินค้าและร้านค้าออนไลน์ทั่วประเทศ เริ่ม 15 มี.ค. นี้",
+                              "excerpt":  "งคุ้มค่าและเป็นมิตรกับสิ่งแวดล้อม โดยการล้างเครื่องปรับอากาศทุก 6 เดือน จะช่วยประหยัดไฟฟ้าได้กว่า 23 หน่วย/เครื่อง/เดือน ซึ่งตลอดโครงการนี้จะช่วยประหยัดไฟฟ้าได้ 2.14 ล้านหน่วย คิดเป็นค่าไฟฟ้าที่ประหยัดได้ประมาณ 9 ล้านบาท และลดการปล่อยก๊าซคาร์บอนไดออกไซด์ได้ 1,119 ตันคาร์บอนไดออกไ...",
+                              "url":  "https://www.egat.co.th/home/20250305-pre21/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "carbon_climate"
+                                         ]
+                          },
+                          {
+                              "title":  "เปิดเทคนิคใช้แอร์แบบไหนช่วยประหยัดไฟที่สุด",
+                              "excerpt":  "เมื่อแอร์ผ่านการใช้งานไปนาน ๆ แม้เปิดในอุณหภูมิที่ต่ำแล้ว แต่ผู้ใช้งานยังไม่รู้สึกเย็น เพราะภายในแอร์มีฝุ่นละอองและสิ่งสกปรกสะสมอยู่ ทำให้แอร์ต้องทำงานหนักและกินไฟมากขึ้น การล้างแอร์ทุก 6 เดือน จึงทำให้แอร์สามารถทำงานได้อย่างเต็มประสิทธิภาพและปล่อยลมเย็นได้เหมือนเดิม ประหยัดค่าไฟ...",
+                              "url":  "https://www.egat.co.th/home/20220819-art01/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "renewable",
+                                             "carbon_climate"
+                                         ]
+                          },
+                          {
+                              "title":  "หน้าร้อนแบบนี้ ☀️🫠กฟผ. มีวิธีเลือกซื้อแอร์ให้เหมาะสมและประหยัดมาฝาก ! ⚡️",
+                              "excerpt":  "หน้าร้อนแบบนี้ กฟผ. มีวิธีเลือกซื้อแอร์ให้เหมาะสมและประหยัดมาฝาก ! นอกจากการคำนึงถึงพื้นที่การใช้งาน และประเภทเครื่องปรับอากาศที่เหมาะสม อีกสิ่งสำคัญคือการเลือกซื้อเครื่องปรับอากาศที่มี “ฉลากประหยัดไฟฟ้าเบอร์ 5 แบบใหม่” ที่มีเกณฑ์ประสิทธิภาพมากถึง 5 ดาว ยิ่งดาวเยอะ ยิ่งประหยัดไฟ ...",
+                              "url":  "https://gls.egat.co.th/knowledge/96",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "carbon_climate"
+                                         ]
+                          },
+                          {
+                              "title":  "ร้อนทะลุพีค พลังงานเดินหน้าลุยแคมเปญประหยัดพลังงาน “ลดค่าไฟ \u0026 คืนลมหายใจสะอาด”",
+                              "excerpt":  "โครงการล้างแอร์ช่วยชาติ (Clean your air, Care your life) กฟผ. ร่วมกับห้างสรรพสินค้าและผู้ค้าปลีกบริการล้างแอร์ให้แก่ประชาชนครึ่งราคา จำนวน 10,000 สิทธิ์ สำหรับผู้ใช้ไฟฟ้าไม่เกิน 500 หน่วยต่อเดือน โดยประชาชนจ่ายค่าล้างแอร์ 300 บาท จำกัดครัวเรือนละ 1 สิทธิ์ต่อการล้างแอร์ 1 เครื่อง ...",
+                              "url":  "https://www.egat.co.th/home/20230425-pre01/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "electricity_bill",
+                                             "renewable"
+                                         ]
+                          },
+                          {
+                              "title":  "กฟผ. เผยโครงการล้างแอร์ช่วยชาติช่วยประหยัดพลังงานไฟฟ้ากว่า 2 ล้านหน่วย",
+                              "excerpt":  "วย หรือคิดเป็นค่าไฟฟ้าที่ลดลงกว่า 17 ล้านบาท สนใจสามารถลงทะเบียนรับสิทธิ์โครงการล้างแอร์ช่วยชาติ เฟส 2 ภายใน 30 ก.ย. นี้ ดร.จิราพร ศิริคำ รองผู้ว่าการยุทธศาสตร์ ในฐานะโฆษกการไฟฟ้าฝ่ายผลิตแห่งประเทศไทย (กฟผ.) เปิดเผยถึงผลของการประหยัดพลังงานไฟฟ้าจากโครงการล้างแอร์ช่วยชาติของ กฟผ. ...",
+                              "url":  "https://www.egat.co.th/home/20220829-pre01/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "electricity_bill",
+                                             "carbon_climate"
+                                         ]
+                          },
+                          {
+                              "title":  "เลือกเครื่องปรับอากาศอย่างไรให้ประหยัดไฟ และ ประหยัดเงินในกระเป๋า 🤔",
+                              "excerpt":  "คำถาม : เลือกเครื่องปรับอากาศอย่างไรให้ประหยัดไฟ และ ประหยัดเงินในกระเป๋า คำตอบ : การเลือกขนาดเครื่องปรับอากาศให้เหมาะสมกับพื้นที่ห้อง และ เลือกใช้เครื่องปรับอากาศที่มีฉลากประหยัดไฟฟ้าเบอร์ 5 ก่อนอื่นมาทำความเข้าใจเรื่อง BTU กันก่อน BTU/hr (British Thermal Unit per hour) คือ หน่ว...",
+                              "url":  "https://gls.egat.co.th/knowledge/58",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5"
+                                         ]
+                          },
+                          {
+                              "title":  "ห้องนอนประหยัดไฟ เพียงใช้ “ฉลากเบอร์ 5 ติดดาว”",
+                              "excerpt":  "ห้องนอนประหยัดไฟ เพียงใช้ “ฉลากเบอร์ 5 ติดดาว” รู้หรือไม่ หากเลือกใช้เครื่องใช้ไฟฟ้าที่มีฉลากประหยัดไฟฟ้าเบอร์ 5 ★★★ 3 ดาว แทนเครื่องใช้ไฟฟ้าที่ไม่มีฉลากประหยัดไฟฟ้าในห้องนอน และทำตามวิธีประหยัดไฟฟ้า จะช่วยประหยัดเงินค่าไฟฟ้าได้กว่า 5,976.57 บาท/ปี 1. เครื่องปรับอากาศ Inverter 13...",
+                              "url":  "https://www.egat.co.th/home/save-energy-for-all-20220226/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "renewable"
+                                         ]
+                          },
+                          {
+                              "title":  "5 เทคนิคอยู่บ้านหน้าร้อนให้ประหยัดไฟ",
+                              "excerpt":  "าได้มากถึง 40 % ดังนั้นวิธีนี้จะช่วยทำให้ค่าไฟฟ้าในบ้านของคุณถูกลงอย่างแน่นอน 3. เลือกใช้เครื่องใช้ไฟฟ้าที่มีประสิทธิภาพ สังเกตเครื่องใช้ไฟฟ้าที่มีฉลากประหยัดไฟฟ้าเบอร์ 5 ติดดาว ซึ่งสามารถช่วยเพิ่มประสิทธิภาพการใช้พลังงานและประหยัดไฟมากกว่าเดิมเมื่อเทียบกับเครื่องใช้ไฟฟ้าที่ไม่มี...",
+                              "url":  "https://www.egat.co.th/home/art-20230327/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "renewable",
+                                             "nuclear",
+                                             "safety"
+                                         ]
+                          },
+                          {
+                              "title":  "ห้องนั่งเล่นประหยัดไฟ เพียงใช้ “ฉลากเบอร์ 5 ติดดาว”",
+                              "excerpt":  "/ปี หลังใช้ฉลากเบอร์ 5 ★★★ 3 ดาว และเพิ่มอุณหภูมิ 1 องศา ค่าไฟลดเหลือ 6,013 บาท/ปี ประหยัดค่าไฟได้ 5,281 บาท/ปี (47%) 3. พัดลมไฟฟ้าตั้งพื้น 18 นิ้ว Speed 3 ใช้งาน 8 ชม./วัน ก่อนใช้ฉลากเบอร์ 5 ติดดาว ค่าไฟ 973.50 บาท/ปี หลังใช้ฉลากเบอร์ 5 ★★★ 3 ดาว ปรับระดับ Speed 1 ระดับและถอดปลั...",
+                              "url":  "https://www.egat.co.th/home/save-energy-for-all-20220304/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "renewable"
+                                         ]
+                          },
+                          {
+                              "title":  "ก.พลังงาน - กฟผ. ติดฉลากเบอร์ 5 ผลิตภัณฑ์ใหม่ ช่วยลดค่าไฟมากขึ้นพร้อมจับมือ สพฐ. ขยายเครือข่ายห้องเรียนสีเขียวรักษ์พลังงาน",
+                              "excerpt":  "การลงนามความร่วมมือ 2 โครงการ คือ โครงการฉลากประหยัดไฟฟ้าเบอร์ 5 ปี 2567 ระหว่าง กฟผ. กับผู้ประกอบการ เพื่อพัฒนาและยกระดับอุปกรณ์สู่มาตรฐานประสิทธิภาพสูง ช่วยลดค่าไฟฟ้า และตอบสนองนโยบายด้านการอนุรักษ์พลังงานและสิ่งแวดล้อมของประเทศ โดยมีผู้ประกอบการเข้าร่วมโครงการฯ ทดสอบผลิตภัณฑ์เ...",
+                              "url":  "https://www.egat.co.th/home/20241005-pre136/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "renewable",
+                                             "carbon_climate",
+                                             "grid_storage"
+                                         ]
+                          },
+                          {
+                              "title":  "📌 เคล็ด (ไม่) ลับ 5 ป. ประหยัดพลังงาน รับหน้าร้อน🌞",
+                              "excerpt":  "📌เคล็ด (ไม่) ลับ 5 ป. ประหยัดพลังงาน รับหน้าร้อน🌞 หากกังวลค่าไฟบานปลายหน้าร้อนนี้! มาลองใช้เทคนิค 5 ป. ง่ายๆ ที่ช่วยให้คุณประหยัดไฟได้อย่างมีประสิทธิภาพ 1. ปิดไฟดวงที่ไม่จำเป็น : ปิดไฟดวงที่ไม่ใช้งาน แม้จะเป็นแค่ช่วงเวลาสั้นๆ ก็ช่วยประหยัดไฟได้มาก 2. ปรับอุณหภูมิเครื่องปรับอากา...",
+                              "url":  "https://gls.egat.co.th/knowledge/91",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill"
+                                         ]
+                          },
+                          {
+                              "title":  "บ้านประหยัดไฟ เพียงใช้ “ฉลากเบอร์ 5 ติดดาว”",
+                              "excerpt":  "ะถอดปลั๊กเมื่อเลิกใช้ (ลด Standby mode 0.5 W ที่ 19 ชม./วัน) ค่าไฟลดเหลือ 184 บาท/ปี ประหยัดค่าไฟได้ 194 บาท/ปี (51%) 3. เตารีดไฟฟ้า (แบบแห้ง) 1,000 วัตต์ ใช้งาน 200 ชม./ปี ก่อนใช้ฉลากเบอร์ 5 ติดดาว ค่าไฟ 253 บาท/ปี หลังใช้ฉลากเบอร์ 5 ★★★ 3 ดาว และถอดปลั๊กก่อนเลิกใช้ 1 นาที ค่าไฟ...",
+                              "url":  "https://www.egat.co.th/home/save-energy-for-all-20220323/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "renewable"
+                                         ]
+                          },
+                          {
+                              "title":  "พาส่อง 22 ผลิตภัณฑ์ที่ติดฉลากประหยัดไฟฟ้าเบอร์ 5 ดาวยิ่งมาก ยิ่งประหยัดไฟ",
+                              "excerpt":  "พาส่อง 22 ผลิตภัณฑ์ที่ติดฉลากประหยัดไฟฟ้าเบอร์ 5 ดาวยิ่งมาก ยิ่งประหยัดไฟ รู้หรือไม่ กฟผ. มีรถจักรยานยนต์ไฟฟ้าเบอร์ 5 จดทะเบียนภายใต้แบรนด์ “ENGY” วิ่งได้ระยะทาง 100 กิโลเมตร ต่อการชาร์จ 1 ครั้ง ทำความเร็วสูงสุด 80 กิโลเมตรต่อชั่วโมง ซึ่งการใช้รถจักรยานยนต์ไฟฟ้าเบอร์ 5 ช่วยประหยั...",
+                              "url":  "https://www.egat.co.th/home/save-energy-for-all-20220712/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "renewable",
+                                             "carbon_climate",
+                                             "ev"
+                                         ]
+                          },
+                          {
+                              "title":  "ก.พลังงาน – กฟผ. ส่งมอบชุดนักเรียนเบอร์ 5 “ประหยัดไฟ ใส่สบาย ไม่ต้องรีด”",
+                              "excerpt":  "การสนับสนุนชุดนักเรียนเบอร์ 5 แก่โรงเรียนราชประชานุเคราะห์ เป็น 1 ใน 10 โครงการที่กระทรวงพลังงานและ กฟผ. จัดขึ้นเพื่อ¬เฉลิมพระเกียรติพระบาทสมเด็จพระเจ้าอยู่หัว เนื่องในโอกาสพระราชพิธีมหามงคลเฉลิมพระชนมพรรษา 6 รอบ 28 กรกฎาคม 2567 ภายใต้ชื่อ “๑๐ โครงการ สืบสานพระราชปณิธานองค์ราชัน”...",
+                              "url":  "https://www.egat.co.th/home/20240716-pre95/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill",
+                                             "carbon_climate",
+                                             "safety"
+                                         ]
+                          },
+                          {
+                              "title":  "ห้องครัวประหยัดไฟ เพียงใช้ “ฉลากเบอร์ 5 ติดดาว”",
+                              "excerpt":  "ห้องครัวประหยัดไฟ เพียงใช้ “ฉลากเบอร์ 5 ติดดาว” รู้หรือไม่ หากเลือกใช้เครื่องใช้ไฟฟ้าที่มีฉลากประหยัดไฟฟ้าเบอร์ 5 ★★★ 3 ดาว แทนเครื่องใช้ไฟฟ้าที่ไม่มีฉลากประหยัดไฟฟ้าในห้องครัวและทำตามวิธีประหยัดไฟฟ้า จะช่วยประหยัดเงินค่าไฟฟ้าได้กว่า 1,701.57 บาท/ปี 1. ตู้เย็น 7.7 คิว (217.2 ลิตร...",
+                              "url":  "https://www.egat.co.th/home/save-energy-for-all-20220301/",
+                              "topics":  [
+                                             "energy_saving",
+                                             "label_no5",
+                                             "electricity_bill"
+                                         ]
+                          }
+                      ]
+}

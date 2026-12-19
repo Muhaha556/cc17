@@ -1,0 +1,218 @@
+import type { FloorPlanPreset, ProvinceInfo } from "@/lib/types";
+
+export const THAI_PRESETS: FloorPlanPreset[] = [
+  {
+    id: "bkk-condo",
+    nameEn: "Bangkok Condo (West Glass)",
+    nameTh: "คอนโดกรุงเทพฯ (กระจกทิศตะวันตก)",
+    tagEn: "High-Rise · 32 m²",
+    tagTh: "อาคารสูง · 32 ตร.ม.",
+    areaSqm: 32,
+    ceilingHeightM: 2.7,
+    acCount: 1,
+    acBtu: 12000,
+    defaultCompassDeg: 0, // West wall faces 270° (direct afternoon sun!)
+    defaultProvinceId: "bangkok",
+    roomAspect: 1.45,
+    windows: [
+      {
+        id: "w-west-main",
+        wall: "W",
+        startRatio: 0.14,
+        endRatio: 0.86,
+        label: "Floor-to-Ceiling Balcony Glass",
+        shgcBase: 0.78,
+      },
+      {
+        id: "w-south-side",
+        wall: "S",
+        startRatio: 0.55,
+        endRatio: 0.85,
+        label: "Side Casement Window",
+        shgcBase: 0.65,
+      },
+    ],
+    furniture: [
+      { id: "f-bed", label: "Bed", x: 0.42, y: 0.12, w: 0.34, h: 0.36, kind: "bed" },
+      { id: "f-sofa", label: "Sofa", x: 0.2, y: 0.62, w: 0.36, h: 0.22, kind: "sofa" },
+      { id: "f-desk", label: "Work Desk", x: 0.08, y: 0.18, w: 0.16, h: 0.28, kind: "desk" },
+      { id: "f-ac", label: "AC 12k BTU", x: 0.88, y: 0.36, w: 0.09, h: 0.24, kind: "ac" },
+    ],
+  },
+  {
+    id: "townhouse-bedroom",
+    nameEn: "Thai Townhouse Bedroom",
+    nameTh: "ห้องนอนทาวน์เฮาส์ไทย",
+    tagEn: "Residential · 24 m²",
+    tagTh: "ที่อยู่อาศัย · 24 ตร.ม.",
+    areaSqm: 24,
+    ceilingHeightM: 2.8,
+    acCount: 1,
+    acBtu: 9000,
+    defaultCompassDeg: 18,
+    defaultProvinceId: "nakhon-pathom",
+    roomAspect: 1.25,
+    windows: [
+      {
+        id: "w-west-bed",
+        wall: "W",
+        startRatio: 0.25,
+        endRatio: 0.75,
+        label: "Sliding Aluminum Window",
+        shgcBase: 0.72,
+      },
+      {
+        id: "w-north-vent",
+        wall: "N",
+        startRatio: 0.2,
+        endRatio: 0.55,
+        label: "North Transom Window",
+        shgcBase: 0.58,
+      },
+    ],
+    furniture: [
+      { id: "tb-bed", label: "Queen Bed", x: 0.32, y: 0.26, w: 0.42, h: 0.45, kind: "bed" },
+      { id: "tb-desk", label: "Desk", x: 0.06, y: 0.65, w: 0.22, h: 0.2, kind: "desk" },
+      { id: "tb-ac", label: "AC 9k BTU", x: 0.88, y: 0.14, w: 0.09, h: 0.22, kind: "ac" },
+    ],
+  },
+  {
+    id: "mahidol-classroom",
+    nameEn: "University Classroom (Salaya)",
+    nameTh: "ห้องเรียนมหาวิทยาลัย (ศาลายา)",
+    tagEn: "Campus · 72 m²",
+    tagTh: "อาคารเรียน · 72 ตร.ม.",
+    areaSqm: 72,
+    ceilingHeightM: 3.2,
+    acCount: 2,
+    acBtu: 24000,
+    defaultCompassDeg: 350,
+    defaultProvinceId: "nakhon-pathom",
+    roomAspect: 1.65,
+    windows: [
+      {
+        id: "mc-west-1",
+        wall: "W",
+        startRatio: 0.1,
+        endRatio: 0.45,
+        label: "West Glass Bay A",
+        shgcBase: 0.74,
+      },
+      {
+        id: "mc-west-2",
+        wall: "W",
+        startRatio: 0.55,
+        endRatio: 0.9,
+        label: "West Glass Bay B",
+        shgcBase: 0.74,
+      },
+      {
+        id: "mc-south",
+        wall: "S",
+        startRatio: 0.18,
+        endRatio: 0.82,
+        label: "Corridor Glazing",
+        shgcBase: 0.66,
+      },
+    ],
+    furniture: [
+      { id: "mc-board", label: "Lectern", x: 0.42, y: 0.08, w: 0.2, h: 0.12, kind: "counter" },
+      { id: "mc-d1", label: "Desks A", x: 0.16, y: 0.3, w: 0.28, h: 0.22, kind: "table" },
+      { id: "mc-d2", label: "Desks B", x: 0.54, y: 0.3, w: 0.28, h: 0.22, kind: "table" },
+      { id: "mc-d3", label: "Desks C", x: 0.16, y: 0.62, w: 0.28, h: 0.22, kind: "table" },
+      { id: "mc-d4", label: "Desks D", x: 0.54, y: 0.62, w: 0.28, h: 0.22, kind: "table" },
+      { id: "mc-ac1", label: "AC 1", x: 0.89, y: 0.24, w: 0.08, h: 0.2, kind: "ac" },
+      { id: "mc-ac2", label: "AC 2", x: 0.89, y: 0.58, w: 0.08, h: 0.2, kind: "ac" },
+    ],
+  },
+  {
+    id: "street-cafe",
+    nameEn: "Small Street-Side Café",
+    nameTh: "คาเฟ่ริมถนนขนาดเล็ก",
+    tagEn: "Retail · 44 m²",
+    tagTh: "ร้านค้า · 44 ตร.ม.",
+    areaSqm: 44,
+    ceilingHeightM: 3.1,
+    acCount: 2,
+    acBtu: 18000,
+    defaultCompassDeg: 10,
+    defaultProvinceId: "chiang-mai",
+    roomAspect: 1.5,
+    windows: [
+      {
+        id: "sc-south-front",
+        wall: "S",
+        startRatio: 0.08,
+        endRatio: 0.92,
+        label: "Street Glass Storefront",
+        shgcBase: 0.82,
+      },
+      {
+        id: "sc-west-corner",
+        wall: "W",
+        startRatio: 0.2,
+        endRatio: 0.8,
+        label: "Corner Display Glass",
+        shgcBase: 0.8,
+      },
+    ],
+    furniture: [
+      { id: "sc-bar", label: "Espresso Bar", x: 0.45, y: 0.1, w: 0.42, h: 0.2, kind: "counter" },
+      { id: "sc-t1", label: "Table 1", x: 0.14, y: 0.44, w: 0.16, h: 0.18, kind: "table" },
+      { id: "sc-t2", label: "Table 2", x: 0.4, y: 0.5, w: 0.16, h: 0.18, kind: "table" },
+      { id: "sc-t3", label: "Table 3", x: 0.66, y: 0.46, w: 0.16, h: 0.18, kind: "table" },
+      { id: "sc-ac", label: "AC ×2", x: 0.89, y: 0.36, w: 0.08, h: 0.24, kind: "ac" },
+    ],
+  },
+];
+
+export const THAI_PROVINCES: ProvinceInfo[] = [
+  {
+    id: "nakhon-pathom",
+    nameEn: "Nakhon Pathom / Salaya",
+    nameTh: "นครปฐม / ศาลายา",
+    lat: 13.7946,
+    lon: 100.3219,
+    fallbackHourlyTemp: [27.2, 26.8, 26.5, 26.2, 26.0, 26.1, 26.9, 28.4, 30.6, 32.8, 34.7, 36.1, 37.0, 37.8, 38.2, 37.6, 36.2, 34.1, 32.0, 30.6, 29.5, 28.8, 28.1, 27.6],
+  },
+  {
+    id: "bangkok",
+    nameEn: "Bangkok",
+    nameTh: "กรุงเทพมหานคร",
+    lat: 13.7563,
+    lon: 100.5018,
+    fallbackHourlyTemp: [28.0, 27.6, 27.3, 27.0, 26.8, 26.9, 27.6, 29.0, 31.1, 33.2, 35.0, 36.3, 37.2, 37.9, 38.3, 37.7, 36.4, 34.5, 32.6, 31.3, 30.3, 29.5, 28.9, 28.4],
+  },
+  {
+    id: "chiang-mai",
+    nameEn: "Chiang Mai",
+    nameTh: "เชียงใหม่",
+    lat: 18.7883,
+    lon: 98.9853,
+    fallbackHourlyTemp: [24.0, 23.4, 22.9, 22.5, 22.2, 22.6, 23.8, 26.1, 28.8, 31.4, 33.6, 35.2, 36.4, 37.2, 37.6, 37.0, 35.4, 33.0, 30.4, 28.6, 27.3, 26.2, 25.4, 24.7],
+  },
+  {
+    id: "phuket",
+    nameEn: "Phuket",
+    nameTh: "ภูเก็ต",
+    lat: 7.8804,
+    lon: 98.3923,
+    fallbackHourlyTemp: [27.4, 27.1, 26.9, 26.8, 26.7, 26.8, 27.4, 28.5, 29.9, 31.3, 32.4, 33.2, 33.7, 34.0, 33.8, 33.1, 32.1, 30.8, 29.7, 29.0, 28.5, 28.1, 27.8, 27.5],
+  },
+  {
+    id: "khon-kaen",
+    nameEn: "Khon Kaen",
+    nameTh: "ขอนแก่น",
+    lat: 16.4322,
+    lon: 102.8236,
+    fallbackHourlyTemp: [26.2, 25.7, 25.3, 24.9, 24.6, 24.8, 25.9, 27.8, 30.3, 32.8, 34.9, 36.6, 37.8, 38.6, 38.9, 38.2, 36.7, 34.3, 31.8, 30.1, 28.9, 28.0, 27.3, 26.7],
+  },
+];
+
+export function getPresetById(id: string): FloorPlanPreset {
+  return THAI_PRESETS.find((p) => p.id === id) ?? THAI_PRESETS[0];
+}
+
+export function getProvinceById(id: string): ProvinceInfo {
+  return THAI_PROVINCES.find((p) => p.id === id) ?? THAI_PROVINCES[0];
+}
