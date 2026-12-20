@@ -18,7 +18,13 @@ export interface RoomFurniture {
   y: number;
   w: number;
   h: number;
-  kind: "bed" | "sofa" | "desk" | "table" | "ac" | "counter";
+  kind: "bed" | "sofa" | "desk" | "table" | "ac" | "counter" | "wardrobe";
+}
+
+export interface CustomBillInput {
+  mode: "auto" | "monthly_thb" | "monthly_kwh";
+  value: number | null;
+  tariffThbPerKwh: number;
 }
 
 export interface FloorPlanPreset {
@@ -108,6 +114,25 @@ export interface SimulationMetrics {
   peakDemandAfterKw: number;
   peakDemandShavedKw: number;
   peakReductionPct: number;
+  // Always-visible Baseline ("Before") & After comparisons
+  dailyKwhBefore: number;
+  dailyKwhAfter: number;
+  dailyThbBefore: number;
+  dailyThbAfter: number;
+  monthlyKwhBefore: number;
+  monthlyKwhAfter: number;
+  monthlyThbBefore: number;
+  monthlyThbAfter: number;
+  annualThbBefore: number;
+  annualThbAfter: number;
+  annualCo2BeforeKg: number;
+  annualCo2AfterKg: number;
+  sunHeatWasteThbPerMonth: number;
+  usedCustomBill: boolean;
+  tariffUsedThbPerKwh: number;
+  acPlacementScorePct: number; // positive = good efficiency, negative = penalty near hot glass
+  acPlacementStatus: "optimal" | "neutral" | "hot_wall";
+  acPlacementNote: string;
   kwhSavedPerYear: number;
   thbSavedPerMonth: number;
   thbSavedPerYear: number;

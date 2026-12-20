@@ -1,11 +1,23 @@
 "use client";
 
-import { useMemo } from "react";
-import { Compass, Flame, Pause, Play, Snowflake, Sun } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import {
+  Compass,
+  Flame,
+  Move,
+  Pause,
+  Play,
+  Plus,
+  RotateCcw,
+  Snowflake,
+  Sun,
+  Trash2,
+} from "lucide-react";
 import type {
   FloorPlanPreset,
   Language,
   MitigationState,
+  RoomFurniture,
   SimulationMetrics,
   WallSide,
 } from "@/lib/types";
@@ -22,6 +34,10 @@ interface FloorPlanCanvasProps {
   mitigations: MitigationState;
   metrics: SimulationMetrics;
   lang: Language;
+  onMoveFurniture: (id: string, x: number, y: number) => void;
+  onAddFurniture: (kind: RoomFurniture["kind"]) => void;
+  onDeleteFurniture: (id: string) => void;
+  onResetFurniture: () => void;
 }
 
 const COMPASS_POINTS = [
@@ -31,12 +47,21 @@ const COMPASS_POINTS = [
   { label: "W", deg: 270 },
 ];
 
+const ADD_ITEMS: Array<{ kind: RoomFurniture["kind"]; en: string; th: string }> = [
+  { kind: "ac", en: "AC", th: "แอร์" },
+  { kind: "bed", en: "Bed", th: "เตียง" },
+  { kind: "sofa", en: "Sofa", th: "โซฟา" },
+  { kind: "desk", en: "Desk", th: "โต๊ะทำงาน" },
+  { kind: "table", en: "Table", th: "โต๊ะ" },
+  { kind: "wardrobe", en: "Wardrobe", th: "ตู้เสื้อผ้า" },
+];
+
 function getToonHeatColor(norm: number): string {
-  if (norm < 0.25) return "#86d4ff"; // Cool Sky
-  if (norm < 0.45) return "#2fbf86"; // Mint Comfortable
-  if (norm < 0.65) return "#ffd76a"; // Gold Warming
-  if (norm < 0.8) return "#ff9d4d"; // Orange Hot
-  return "#ff4f7b"; // Peak Heat Trap Coral-Pink
+  if (norm < 0.25) return "#86d4ff";
+  if (norm < 0.45) return "#2fbf86";
+  if (norm < 0.65) return "#ffd76a";
+  if (norm < 0.8) return "#ff9d4d";
+  return "#ff4f7b";
 }
 
 export function FloorPlanCanvas({
@@ -50,11 +75,24 @@ export function FloorPlanCanvas({
   mitigations,
   metrics,
   lang,
+  onMoveFurniture,
+  onAddFurniture,
+  onDeleteFurniture,
+  onResetFurniture,
 }: FloorPlanCanvasProps) {
   const t = UI_COPY[lang];
   const isPeakNow = activeHour >= 13 && activeHour <= 16;
 
-  // Room centered in a wider 680x440 SVG viewBox so outside window badges & sun disc NEVER clip!
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [dragState, setDragState] = useState<{
+    id: string;
+    offsetX: number;
+    offsetY: number;
+    w: number;
+    h: number;
+  } | null>(null);
+
   const VB_W = 680;
   const VB_H = 440;
   const CX = VB_W / 2;
@@ -65,11 +103,65 @@ export function FloorPlanCanvas({
   const rx = (VB_W - roomW) / 2;
   const ry = (VB_H - roomH) / 2;
 
+  // Convert client pointer position to UNROTATED room-local normalized (0..1) coords
+  const clientToRoomNorm = (clientX: number, clientY: number) => {
+    const svg = svgRef.current;
+    if (!svg) return null;
+    const rect = svg.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return null;
+
+    // SVG viewBox coords
+    const vx = ((clientX - rect.left) / rect.width) * VB_W;
+    const vy = ((clientY - rect.top) / rect.height) * VB_H;
+
+    // Undo building compass rotation around (CX, CY)
+    const rad = (-compassDeg * Math.PI) / 180;
+    const dx = vx - CX;
+    const dy = vy - CY;
+    const ux = CX + dx * Math.cos(rad) - dy * Math.sin(rad);
+    const uy = CY + dx * Math.sin(rad) + dy * Math.cos(rad);
+
+    return {
+      nx: (ux - rx) / roomW,
+      ny: (uy - ry) / roomH,
+    };
+  };
+
+  const handlePointerDownItem = (
+    e: React.PointerEvent<SVGGElement>,
+    item: RoomFurniture
+  ) => {
+    e.stopPropagation();
+    const pos = clientToRoomNorm(e.clientX, e.clientY);
+    if (!pos) return;
+    setSelectedId(item.id);
+    setDragState({
+      id: item.id,
+      offsetX: pos.nx - item.x,
+      offsetY: pos.ny - item.y,
+      w: item.w,
+      h: item.h,
+    });
+    e.currentTarget.setPointerCapture(e.pointerId);
+  };
+
+  const handlePointerMoveSvg = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (!dragState) return;
+    const pos = clientToRoomNorm(e.clientX, e.clientY);
+    if (!pos) return;
+    const clampedX = Math.max(0.01, Math.min(0.99 - dragState.w, pos.nx - dragState.offsetX));
+    const clampedY = Math.max(0.01, Math.min(0.99 - dragState.h, pos.ny - dragState.offsetY));
+    onMoveFurniture(dragState.id, clampedX, clampedY);
+  };
+
+  const handlePointerUpSvg = () => {
+    if (dragState) setDragState(null);
+  };
+
   const hourLabel = `${String(Math.floor(activeHour)).padStart(2, "0")}:${String(
     Math.round((activeHour % 1) * 60)
   ).padStart(2, "0")}`;
 
-  // Place sun smoothly along an elliptical orbit that always stays 100% inside the viewBox
   const sunRad = ((metrics.sunAzimuthDeg - 90) * Math.PI) / 180;
   const sunX = Math.max(38, Math.min(VB_W - 38, CX + Math.cos(sunRad) * 288));
   const sunY = Math.max(42, Math.min(VB_H - 42, CY + Math.sin(sunRad) * 168));
@@ -92,7 +184,6 @@ export function FloorPlanCanvas({
         outX = 0,
         outY = 0;
 
-      // Place kW badges OUTSIDE the room walls so they NEVER cover furniture!
       if (win.wall === "N") {
         x1 = rx + win.startRatio * roomW;
         x2 = rx + win.endRatio * roomW;
@@ -124,7 +215,6 @@ export function FloorPlanCanvas({
       }
 
       const rawIntensity = analysis?.intensity ?? 0;
-      // Amplify peak afternoon gain contrast so judges immediately see red → mint transformation
       const effectiveHeat = Math.min(1, rawIntensity * mitigationFactor * 1.45);
       const toonColor = getToonHeatColor(effectiveHeat);
 
@@ -157,6 +247,8 @@ export function FloorPlanCanvas({
     };
   };
 
+  const selectedItem = preset.furniture.find((f) => f.id === selectedId) ?? null;
+
   return (
     <div className="neo-card-lg flex flex-col overflow-hidden">
       {/* Header Ribbon */}
@@ -177,11 +269,10 @@ export function FloorPlanCanvas({
             </span>
           )}
           <span className="hidden rounded-full border-2 border-ink bg-cc-soft px-3 py-1 font-mono text-xs font-bold text-ink sm:inline">
-            {preset.areaSqm} m² · {preset.acCount}× {preset.acBtu.toLocaleString()} BTU
+            {preset.areaSqm} m² · {preset.furniture.filter((f) => f.kind === "ac").length || preset.acCount}× {preset.acBtu.toLocaleString()} BTU
           </span>
         </div>
 
-        {/* Before vs After Indoor Temp Stickers */}
         <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
           <span className="inline-flex items-center gap-1.5 rounded-full border-[2.5px] border-ink bg-white px-3 py-1 font-mono font-bold text-ink shadow-neo-sm">
             <Flame className="h-3.5 w-3.5 text-heat-peak" />
@@ -194,9 +285,57 @@ export function FloorPlanCanvas({
         </div>
       </div>
 
+      {/* Interactive Edit Toolbar (Drag AC / Add Furniture / Delete / Reset) */}
+      <div className="neo-subsurface flex flex-wrap items-center justify-between gap-2 border-b-[2.5px] border-ink px-4 py-2 text-xs">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="neo-text-ink inline-flex items-center gap-1 font-extrabold">
+            <Move className="h-3.5 w-3.5 text-cc-600" />
+            {lang === "th" ? "ลากย้าย/เพิ่มของ:" : "Drag or Add:"}
+          </span>
+          {ADD_ITEMS.map((item) => (
+            <button
+              key={item.kind}
+              type="button"
+              onClick={() => onAddFurniture(item.kind)}
+              className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-white px-2.5 py-0.5 text-[11px] font-bold text-ink transition hover:bg-gold"
+            >
+              <Plus className="h-3 w-3" />
+              {lang === "th" ? item.th : item.en}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          {selectedItem && (
+            <button
+              type="button"
+              onClick={() => {
+                onDeleteFurniture(selectedItem.id);
+                setSelectedId(null);
+              }}
+              className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-heat-peak px-2.5 py-0.5 text-[11px] font-extrabold text-white shadow-neo-sm"
+            >
+              <Trash2 className="h-3 w-3" />
+              {lang === "th" ? `ลบ ${selectedItem.label}` : `Delete ${selectedItem.label}`}
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => {
+              onResetFurniture();
+              setSelectedId(null);
+            }}
+            className="inline-flex items-center gap-1 rounded-full border-2 border-ink bg-white px-2.5 py-0.5 text-[11px] font-bold text-ink hover:bg-cc-lilac"
+            title="Reset room layout"
+          >
+            <RotateCcw className="h-3 w-3" />
+            {lang === "th" ? "รีเซ็ตผัง" : "Reset"}
+          </button>
+        </div>
+      </div>
+
       {/* Main SVG Toon Floor Plan Studio */}
-      <div className="toon-grid relative aspect-[17/11] w-full overflow-hidden">
-        {/* Cardinal World Labels */}
+      <div className="toon-grid relative aspect-[17/11] w-full select-none overflow-hidden">
         <div className="pointer-events-none absolute inset-x-0 top-2.5 flex justify-center">
           <span className="rounded-md border-2 border-ink bg-white px-2.5 py-0.5 font-display text-[11px] font-black tracking-widest text-ink shadow-neo-sm">
             N · 0°
@@ -218,11 +357,31 @@ export function FloorPlanCanvas({
           </span>
         </div>
 
+        {/* Live AC Placement Feedback Pill */}
+        <div className="pointer-events-none absolute right-3 top-2.5 z-10">
+          <span
+            className={`inline-flex items-center gap-1 rounded-full border-2 border-ink px-2.5 py-1 font-mono text-[10px] font-extrabold shadow-neo-sm ${
+              metrics.acPlacementStatus === "optimal"
+                ? "bg-heat-safe text-white"
+                : metrics.acPlacementStatus === "hot_wall"
+                ? "bg-heat-peak text-white"
+                : "bg-white text-ink"
+            }`}
+          >
+            {metrics.acPlacementNote}
+          </span>
+        </div>
+
         <svg
+          ref={svgRef}
           viewBox={`0 0 ${VB_W} ${VB_H}`}
-          className="h-full w-full"
+          className="h-full w-full touch-none"
           role="img"
-          aria-label="Interactive cartoon Neubrutalist 2D floor plan heat-trap visualization"
+          aria-label="Interactive draggable 2D floor plan heat-trap visualization"
+          onPointerMove={handlePointerMoveSvg}
+          onPointerUp={handlePointerUpSvg}
+          onPointerCancel={handlePointerUpSvg}
+          onClick={() => setSelectedId(null)}
         >
           <defs>
             <clipPath id="toonRoomClip">
@@ -252,7 +411,6 @@ export function FloorPlanCanvas({
             ))}
           </defs>
 
-          {/* Dashed Radar Compass Ring */}
           <ellipse
             cx={CX}
             cy={CY}
@@ -299,19 +457,11 @@ export function FloorPlanCanvas({
           {/* Rotating Building Group */}
           <g
             transform={`rotate(${compassDeg} ${CX} ${CY})`}
-            style={{ transition: "transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)" }}
+            style={{
+              transition: dragState ? "none" : "transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1)",
+            }}
           >
-            {/* Hard Offset Cartoon Shadow */}
-            <rect
-              x={rx + 8}
-              y={ry + 8}
-              width={roomW}
-              height={roomH}
-              rx="14"
-              fill="#1e0b4b"
-            />
-
-            {/* Crisp Paper Floor */}
+            <rect x={rx + 8} y={ry + 8} width={roomW} height={roomH} rx="14" fill="#1e0b4b" />
             <rect
               x={rx}
               y={ry}
@@ -323,7 +473,6 @@ export function FloorPlanCanvas({
               strokeWidth="5"
             />
 
-            {/* Optional CV Background */}
             {preset.isCustomCv && preset.customImageUrl && (
               <image
                 href={preset.customImageUrl}
@@ -337,7 +486,6 @@ export function FloorPlanCanvas({
               />
             )}
 
-            {/* Layered Toon Heat-Trap Zones */}
             <g clipPath="url(#toonRoomClip)">
               {windowCoords.map((wc) => (
                 <rect
@@ -357,7 +505,6 @@ export function FloorPlanCanvas({
               />
             </g>
 
-            {/* Re-stroke Outer Room Ink Border */}
             <rect
               x={rx}
               y={ry}
@@ -369,7 +516,7 @@ export function FloorPlanCanvas({
               strokeWidth="5"
             />
 
-            {/* Toon Furniture & AC Stickers (auto-rotate narrow vertical AC labels!) */}
+            {/* DRAGGABLE Toon Furniture & AC Stickers */}
             {preset.furniture.map((f) => {
               const fx = rx + f.x * roomW;
               const fy = ry + f.y * roomH;
@@ -378,20 +525,24 @@ export function FloorPlanCanvas({
               const fcx = fx + fw / 2;
               const fcy = fy + fh / 2;
               const isAc = f.kind === "ac";
+              const isWardrobe = f.kind === "wardrobe";
               const isVertical = fh > fw * 1.25;
-              const shortLabel = isAc && f.label.length > 7 ? f.label.replace(" BTU", "") : f.label;
-              const fontSize = isAc ? (isVertical ? "9" : "9.5") : fw < 75 ? "9.5" : "11";
+              const isSelected = selectedId === f.id;
+              const shortLabel =
+                isAc && f.label.length > 7 ? f.label.replace(" BTU", "") : f.label;
+              const fontSize = isAc ? (isVertical ? "9" : "9.5") : fw < 75 ? "9.5" : "10.5";
 
               return (
-                <g key={f.id}>
-                  <rect
-                    x={fx + 3}
-                    y={fy + 3}
-                    width={fw}
-                    height={fh}
-                    rx="7"
-                    fill="#1e0b4b"
-                  />
+                <g
+                  key={f.id}
+                  onPointerDown={(e) => handlePointerDownItem(e, f)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedId(f.id);
+                  }}
+                  style={{ cursor: dragState?.id === f.id ? "grabbing" : "grab" }}
+                >
+                  <rect x={fx + 3} y={fy + 3} width={fw} height={fh} rx="7" fill="#1e0b4b" />
                   <rect
                     x={fx}
                     y={fy}
@@ -403,10 +554,12 @@ export function FloorPlanCanvas({
                         ? mitigations.label5Inverter
                           ? "#2fbf86"
                           : "#86d4ff"
+                        : isWardrobe
+                        ? "#e4cdf8"
                         : "#ffffff"
                     }
-                    stroke="#1e0b4b"
-                    strokeWidth="2.6"
+                    stroke={isSelected ? "#ff4f7b" : "#1e0b4b"}
+                    strokeWidth={isSelected ? "3.5" : "2.6"}
                   />
                   <text
                     x={fcx}
@@ -416,6 +569,7 @@ export function FloorPlanCanvas({
                     fill={isAc && mitigations.label5Inverter ? "#ffffff" : "#1e0b4b"}
                     fontSize={fontSize}
                     fontWeight="800"
+                    className="pointer-events-none"
                   >
                     {shortLabel}
                   </text>
@@ -486,7 +640,6 @@ export function FloorPlanCanvas({
               );
             })}
 
-            {/* North Pointer Triangle */}
             <polygon
               points={`${rx + roomW / 2},${ry - 26} ${rx + roomW / 2 - 9},${ry - 10} ${rx + roomW / 2 + 9},${ry - 10}`}
               fill="#ff8ae2"
@@ -496,7 +649,7 @@ export function FloorPlanCanvas({
             />
           </g>
 
-          {/* Cartoon Die-Cut Sun Disc (Always 100% Inside ViewBox!) */}
+          {/* Cartoon Die-Cut Sun Disc */}
           {sunVisible && (
             <g transform={`translate(${sunX}, ${sunY})`} style={{ transition: "all 0.25s ease-out" }}>
               <circle cx="3" cy="3" r="24" fill="#1e0b4b" />
@@ -509,7 +662,6 @@ export function FloorPlanCanvas({
           )}
         </svg>
 
-        {/* Bottom-left Toon Heat Ramp Legend */}
         <div className="absolute bottom-3 left-3 flex items-center gap-2 rounded-full border-[2.5px] border-ink bg-white px-3 py-1.5 text-xs font-bold text-ink shadow-neo-sm">
           <span className="h-3 w-16 rounded-full border-2 border-ink bg-gradient-to-r from-heat-cool via-heat-warn to-heat-peak" />
           <span className="font-mono">
@@ -521,7 +673,7 @@ export function FloorPlanCanvas({
         </div>
       </div>
 
-      {/* Controls Bar: Sun-Coin Slider + Game Radar Compass */}
+      {/* Controls Bar */}
       <div className="neo-subsurface grid gap-4 border-t-[3px] border-ink p-4 sm:grid-cols-12 sm:items-center sm:px-5">
         <div className="sm:col-span-7">
           <div className="flex flex-wrap items-center justify-between gap-2 text-sm">

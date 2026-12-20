@@ -10,9 +10,11 @@ import {
 } from "@/lib/solarEngine";
 import { fetchProvinceHeatForecast } from "@/lib/weatherApi";
 import type {
+  CustomBillInput,
   FloorPlanPreset,
   Language,
   MitigationState,
+  RoomFurniture,
   WeatherForecast,
 } from "@/lib/types";
 import { HeaderBar } from "@/components/HeaderBar";
@@ -87,6 +89,12 @@ export default function SunTrapStudioPage() {
     blackoutCurtains: false,
     label5Inverter: false,
     smartPreCooling: false,
+  });
+
+  const [customBill, setCustomBill] = useState<CustomBillInput>({
+    mode: "auto",
+    value: null,
+    tariffThbPerKwh: EGAT_TARIFF_THB_PER_KWH,
   });
 
   const [sourcesOpen, setSourcesOpen] = useState(false);
@@ -195,8 +203,16 @@ export default function SunTrapStudioPage() {
   }, [provinceId]);
 
   const metrics = useMemo(
-    () => simulateSunTrap(activePreset, compassDeg, activeHour, forecast, mitigations),
-    [activePreset, compassDeg, activeHour, forecast, mitigations]
+    () =>
+      simulateSunTrap(
+        activePreset,
+        compassDeg,
+        activeHour,
+        forecast,
+        mitigations,
+        customBill
+      ),
+    [activePreset, compassDeg, activeHour, forecast, mitigations, customBill]
   );
 
   const provinceObj = useMemo(
@@ -205,9 +221,68 @@ export default function SunTrapStudioPage() {
   );
 
   const selectPreset = (preset: FloorPlanPreset) => {
-    setActivePreset(preset);
+    setActivePreset(structuredClone(preset));
     setCompassDeg(preset.defaultCompassDeg);
     setProvinceId(preset.defaultProvinceId);
+  };
+
+  const handleMoveFurniture = (id: string, x: number, y: number) => {
+    setActivePreset((prev) => ({
+      ...prev,
+      furniture: prev.furniture.map((item) =>
+        item.id === id ? { ...item, x, y } : item
+      ),
+    }));
+  };
+
+  const handleAddFurniture = (kind: RoomFurniture["kind"]) => {
+    const specs: Record<RoomFurniture["kind"], { label: string; w: number; h: number }> = {
+      ac: { label: `AC ${Math.round(activePreset.acBtu / 1000)}k`, w: 0.09, h: 0.24 },
+      bed: { label: "Bed", w: 0.3, h: 0.34 },
+      sofa: { label: "Sofa", w: 0.32, h: 0.18 },
+      desk: { label: "Desk", w: 0.18, h: 0.2 },
+      table: { label: "Table", w: 0.2, h: 0.2 },
+      counter: { label: "Counter", w: 0.28, h: 0.14 },
+      wardrobe: { label: "Wardrobe", w: 0.12, h: 0.28 },
+    };
+    const s = specs[kind];
+    const newItem: RoomFurniture = {
+      id: `item-${kind}-${Date.now()}`,
+      label: s.label,
+      x: 0.42,
+      y: 0.38,
+      w: s.w,
+      h: s.h,
+      kind,
+    };
+    setActivePreset((prev) => ({
+      ...prev,
+      furniture: [...prev.furniture, newItem],
+    }));
+  };
+
+  const handleDeleteFurniture = (id: string) => {
+    setActivePreset((prev) => ({
+      ...prev,
+      furniture: prev.furniture.filter((item) => item.id !== id),
+    }));
+  };
+
+  const handleResetFurniture = () => {
+    const original = THAI_PRESETS.find((p) => p.id === activePreset.id);
+    if (original) {
+      setActivePreset((prev) => ({
+        ...prev,
+        furniture: structuredClone(original.furniture),
+      }));
+    } else {
+      setActivePreset((prev) => ({
+        ...prev,
+        furniture: [
+          { id: "cv-ac", label: "AC Unit", x: 0.86, y: 0.35, w: 0.1, h: 0.26, kind: "ac" },
+        ],
+      }));
+    }
   };
 
   const toggleMitigation = (key: keyof MitigationState) => {
@@ -329,6 +404,10 @@ export default function SunTrapStudioPage() {
               mitigations={mitigations}
               metrics={metrics}
               lang={lang}
+              onMoveFurniture={handleMoveFurniture}
+              onAddFurniture={handleAddFurniture}
+              onDeleteFurniture={handleDeleteFurniture}
+              onResetFurniture={handleResetFurniture}
             />
           </div>
 
@@ -344,6 +423,8 @@ export default function SunTrapStudioPage() {
                   smartPreCooling: next,
                 })
               }
+              customBill={customBill}
+              onChangeCustomBill={setCustomBill}
               metrics={metrics}
               lang={lang}
             />
