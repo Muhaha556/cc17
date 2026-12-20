@@ -1,6 +1,6 @@
 "use client";
 
-import { Database, Globe, Moon, Sun, UploadCloud, ZoomIn, ZoomOut } from "lucide-react";
+import { Database, Globe, Moon, Share2, Sun, UploadCloud, ZoomIn, ZoomOut } from "lucide-react";
 import type { Language } from "@/lib/types";
 import { UI_COPY } from "@/lib/i18n";
 
@@ -9,6 +9,7 @@ interface HeaderBarProps {
   onToggleLang: () => void;
   onOpenSources: () => void;
   onOpenCvUpload: () => void;
+  onOpenSaveShare: () => void;
   theme: "light" | "dark";
   onToggleTheme: () => void;
   zoomPct: number;
@@ -58,6 +59,7 @@ export function HeaderBar({
   onToggleLang,
   onOpenSources,
   onOpenCvUpload,
+  onOpenSaveShare,
   theme,
   onToggleTheme,
   zoomPct,
@@ -143,6 +145,16 @@ export function HeaderBar({
               <Moon className="h-4 w-4 text-gold" />
             )}
             <span className="hidden xl:inline">{theme === "dark" ? "Light" : "Dark"}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenSaveShare}
+            className="neo-btn neo-btn-mint inline-flex items-center gap-1.5 px-3 py-2 text-xs"
+          >
+            <Share2 className="h-4 w-4" />
+            <span className="hidden md:inline">{lang === "th" ? "บันทึก & แชร์" : "Save & Share"}</span>
+            <span className="md:hidden">Save</span>
           </button>
 
           <button

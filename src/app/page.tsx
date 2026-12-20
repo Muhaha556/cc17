@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Building2, Database, UploadCloud } from "lucide-react";
+import { Building2, Database, Printer, UploadCloud } from "lucide-react";
 import { THAI_PRESETS, THAI_PROVINCES, getProvinceById } from "@/data/presets";
 import {
   simulateSunTrap,
@@ -23,6 +23,12 @@ import { ImpactScaleCard } from "@/components/ImpactScaleCard";
 import { AiAgentDrawer } from "@/components/AiAgentDrawer";
 import { CvUploadModal } from "@/components/CvUploadModal";
 import { EgatSourcesModal } from "@/components/EgatSourcesModal";
+import { SaveShareModal } from "@/components/SaveShareModal";
+import { CalculationBreakdownPanel } from "@/components/CalculationBreakdownPanel";
+import {
+  fetchSimulationByShareCode,
+  type SavedSimulationRecord,
+} from "@/lib/supabaseApi";
 
 function buildInitialForecast(provinceId: string): WeatherForecast {
   const p = getProvinceById(provinceId);
@@ -85,8 +91,52 @@ export default function SunTrapStudioPage() {
 
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [cvOpen, setCvOpen] = useState(false);
+  const [saveOpen, setSaveOpen] = useState(false);
+  const [simToast, setSimToast] = useState<string | null>(null);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [zoomPct, setZoomPct] = useState<number>(100);
+
+  const applySavedSimulation = (rec: SavedSimulationRecord) => {
+    const basePreset = THAI_PRESETS.find((p) => p.id === rec.preset_id);
+    if (basePreset) {
+      setActivePreset(basePreset);
+    } else {
+      setActivePreset({
+        ...THAI_PRESETS[0],
+        id: rec.preset_id,
+        nameEn: rec.preset_name,
+        nameTh: rec.preset_name,
+        areaSqm: Number(rec.area_sqm),
+        acCount: rec.ac_count,
+        acBtu: rec.ac_btu,
+        defaultCompassDeg: Number(rec.compass_deg),
+        defaultProvinceId: rec.province_id,
+      });
+    }
+    setCompassDeg(Number(rec.compass_deg));
+    setActiveHour(Number(rec.active_hour));
+    setProvinceId(rec.province_id);
+    if (rec.mitigations && typeof rec.mitigations === "object") {
+      setMitigations({
+        uvFilm: Boolean(rec.mitigations.uvFilm),
+        blackoutCurtains: Boolean(rec.mitigations.blackoutCurtains),
+        label5Inverter: Boolean(rec.mitigations.label5Inverter),
+        smartPreCooling: Boolean(rec.mitigations.smartPreCooling),
+      });
+    }
+    setSimToast(`Loaded shared simulation #${rec.share_code} from Supabase!`);
+  };
+
+  // Auto-load ?sim=CODE shared links from Supabase
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const code = new URLSearchParams(window.location.search).get("sim");
+    if (!code) return;
+    fetchSimulationByShareCode(code).then(({ data, error }) => {
+      if (data) applySavedSimulation(data);
+      else if (error) setSimToast(`Could not load #${code}: ${error}`);
+    });
+  }, []);
 
   // Sync theme & zoom with document root + localStorage
   useEffect(() => {
@@ -177,13 +227,29 @@ export default function SunTrapStudioPage() {
         onToggleLang={() => setLang((l) => (l === "en" ? "th" : "en"))}
         onOpenSources={() => setSourcesOpen(true)}
         onOpenCvUpload={() => setCvOpen(true)}
+        onOpenSaveShare={() => setSaveOpen(true)}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === "light" ? "dark" : "light"))}
         zoomPct={zoomPct}
         onChangeZoom={setZoomPct}
       />
 
-      <main className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 sm:px-6">
+      {simToast && (
+        <div className="relative z-20 mx-auto mt-3 flex w-full max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex w-full items-center justify-between gap-2 rounded-2xl border-[3px] border-ink bg-heat-safe-soft px-4 py-2 text-xs font-extrabold text-[#167a53] shadow-neo-sm">
+            <span>{simToast}</span>
+            <button
+              type="button"
+              onClick={() => setSimToast(null)}
+              className="underline"
+            >
+              Dismiss
+            </button>
+          </div>
+        </div>
+      )}
+
+      <main className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 px-4 py-6 pb-24 sm:px-6">
         {/* Preset Selector Strip (Playful Tilted Stickers) */}
         <section className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap items-center gap-2.5">
@@ -270,6 +336,14 @@ export default function SunTrapStudioPage() {
             <MitigationPanel
               mitigations={mitigations}
               onToggle={toggleMitigation}
+              onSetAll={(next) =>
+                setMitigations({
+                  uvFilm: next,
+                  blackoutCurtains: next,
+                  label5Inverter: next,
+                  smartPreCooling: next,
+                })
+              }
               metrics={metrics}
               lang={lang}
             />
@@ -293,6 +367,19 @@ export default function SunTrapStudioPage() {
           <div className="lg:col-span-5">
             <ImpactScaleCard metrics={metrics} lang={lang} />
           </div>
+        </section>
+
+        {/* Live Calculation Audit Panel (Real EGAT/Weather vs Estimate kW) */}
+        <section className="mt-6">
+          <CalculationBreakdownPanel
+            preset={activePreset}
+            compassDeg={compassDeg}
+            activeHour={activeHour}
+            forecast={forecast}
+            mitigations={mitigations}
+            metrics={metrics}
+            lang={lang}
+          />
         </section>
       </main>
 
@@ -343,21 +430,45 @@ export default function SunTrapStudioPage() {
                 </span>
               </span>
             </div>
-            <button
-              type="button"
-              onClick={() => setSourcesOpen(true)}
-              className="neo-btn neo-btn-gold px-3.5 py-1.5 text-[11px]"
-            >
-              Inspect Raw CSVs →
-            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="neo-btn neo-btn-white inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[11px] print:hidden"
+              >
+                <Printer className="h-3.5 w-3.5" />
+                {lang === "th" ? "พิมพ์รายงาน / PDF" : "Print / PDF"}
+              </button>
+              <button
+                type="button"
+                onClick={() => setSourcesOpen(true)}
+                className="neo-btn neo-btn-gold px-3.5 py-1.5 text-[11px] print:hidden"
+              >
+                Inspect Raw CSVs →
+              </button>
+            </div>
           </div>
         </footer>
       </div>
 
       <EgatSourcesModal open={sourcesOpen} onClose={() => setSourcesOpen(false)} />
+      <SaveShareModal
+        open={saveOpen}
+        onClose={() => setSaveOpen(false)}
+        preset={activePreset}
+        provinceId={provinceId}
+        compassDeg={compassDeg}
+        activeHour={activeHour}
+        mitigations={mitigations}
+        metrics={metrics}
+        forecast={forecast}
+        lang={lang}
+        onLoadSimulation={applySavedSimulation}
+      />
       <CvUploadModal
         open={cvOpen}
         onClose={() => setCvOpen(false)}
+        lang={lang}
         onApplyPreset={(customPreset, northOffset) => {
           setActivePreset(customPreset);
           setCompassDeg(northOffset);

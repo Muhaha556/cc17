@@ -39,18 +39,12 @@ export function AiAgentDrawer({
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [messages, setMessages] = useState<AgentMessage[]>([
-    {
-      id: "welcome",
-      role: "assistant",
-      content:
-        lang === "th"
-          ? `สวัสดีครับ! พร้อมวิเคราะห์ห้อง **${preset.nameTh}** แล้ว ลองกดปุ่มคำถามด้านบนเพื่อดูคำตอบจากไฟล์ CSV กฟผ. ได้ทันที!`
-          : `Hey! I'm tracking **${preset.nameEn}** at ${Math.floor(activeHour)}:00. Tap a quick-ask chip to inspect real EGAT CSV math!`,
-      timestamp: "Live",
-      engineMode: "local-egat",
-    },
-  ]);
+  const [messages, setMessages] = useState<AgentMessage[]>([]);
+
+  const welcomeText =
+    lang === "th"
+      ? `สวัสดีครับ! พร้อมวิเคราะห์ห้อง **${preset.nameTh}** แล้ว ลองกดปุ่มคำถามด้านบนเพื่อดูคำตอบจากไฟล์ CSV กฟผ. ได้ทันที! (ถามเรื่อง แอร์เบอร์ 5, ฟิล์ม/ม่าน, ล้างแอร์, 10,000 คอนโด หรือบันทึก Supabase ได้)`
+      : `Hey! I'm tracking **${preset.nameEn}** at ${Math.floor(activeHour)}:00. Tap a quick-ask chip or ask about Label No. 5 ACs, film/curtains ROI, 10,000-condo CO₂, or saving to Supabase!`;
 
   const askQuestion = async (question: string) => {
     const clean = question.trim();
@@ -141,7 +135,7 @@ export function AiAgentDrawer({
   ];
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3 print:hidden">
       {/* Pop-up Comic Chat Console */}
       {open && (
         <div className="neo-card-lg flex max-h-[75vh] w-[calc(100vw-2.5rem)] max-w-[400px] flex-col overflow-hidden">
@@ -189,6 +183,10 @@ export function AiAgentDrawer({
 
             {/* Messages */}
             <div className="max-h-[280px] flex-1 space-y-2.5 overflow-y-auto px-2 py-1">
+              {/* Live-translated welcome bubble */}
+              <div className="bubble-bot relative mr-4 rounded-2xl border-[2.5px] border-ink bg-white px-3.5 py-2.5 text-xs font-medium leading-relaxed text-ink shadow-neo-sm">
+                {renderMarkdownLite(welcomeText)}
+              </div>
               {messages.map((m) => (
                 <div
                   key={m.id}

@@ -124,6 +124,7 @@ export interface CvDetectionResult {
   imageWidth: number;
   imageHeight: number;
   edgeDensity: number;
+  looksLikePhoto: boolean;
   bounds: { x: number; y: number; w: number; h: number }; // 0..1 normalized
   detectedWalls: Record<WallSide, number>; // edge strength score 0..1
   detectedWindows: WindowSegment[];

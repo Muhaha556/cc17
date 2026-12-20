@@ -17,6 +17,7 @@ import { UI_COPY } from "@/lib/i18n";
 interface MitigationPanelProps {
   mitigations: MitigationState;
   onToggle: (key: keyof MitigationState) => void;
+  onSetAll: (next: boolean) => void;
   metrics: SimulationMetrics;
   lang: Language;
 }
@@ -24,10 +25,13 @@ interface MitigationPanelProps {
 export function MitigationPanel({
   mitigations,
   onToggle,
+  onSetAll,
   metrics,
   lang,
 }: MitigationPanelProps) {
   const t = UI_COPY[lang];
+  const anyActive = Object.values(mitigations).some(Boolean);
+  const allActive = Object.values(mitigations).every(Boolean);
 
   const items: Array<{
     key: keyof MitigationState;
@@ -77,11 +81,24 @@ export function MitigationPanel({
     <div className="flex flex-col gap-5">
       {/* Toggles Paper Card with Mint Header Ribbon */}
       <div className="neo-card overflow-hidden">
-        <div className="border-b-[3px] border-ink bg-heat-safe px-5 py-3 text-white">
-          <h2 className="font-display text-sm font-black tracking-wide">
-            {t.mitigationTitle}
-          </h2>
-          <p className="text-[11px] font-medium text-emerald-50">{t.mitigationSub}</p>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-[3px] border-ink bg-heat-safe px-5 py-3 text-white">
+          <div>
+            <h2 className="font-display text-sm font-black tracking-wide">
+              {t.mitigationTitle}
+            </h2>
+            <p className="text-[11px] font-medium text-emerald-50">{t.mitigationSub}</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onSetAll(!allActive)}
+            className="rounded-full border-2 border-ink bg-white px-2.5 py-1 font-mono text-[10px] font-extrabold text-ink shadow-neo-sm transition hover:bg-gold"
+          >
+            {allActive
+              ? lang === "th" ? "รีเซ็ตทั้งหมด" : "Reset All"
+              : anyActive
+              ? lang === "th" ? "เปิดทั้งหมด" : "Enable All"
+              : lang === "th" ? "เปิดทั้งหมด" : "Apply All"}
+          </button>
         </div>
 
         <div className="neo-surface-paper space-y-3 p-4">

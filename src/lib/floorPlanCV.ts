@@ -1,12 +1,13 @@
 import type { CvDetectionResult, WallSide, WindowSegment } from "@/lib/types";
 
 /**
- * Real client-side Computer Vision analyzer for uploaded PNG/JPG floor plans.
+ * Enhanced client-side Computer Vision analyzer for uploaded PNG/JPG floor plans.
  * Runs 100% locally in the browser using HTML5 Canvas:
- * 1. Grayscale conversion
- * 2. 3x3 Sobel edge magnitude operator
- * 3. Bounding box detection of architectural ink/walls
+ * 1. Grayscale conversion + adaptive contrast stretch (handles dim/colored plans!)
+ * 2. 3x3 Sobel edge magnitude with percentile-adaptive thresholding
+ * 3. Bounding box detection of architectural walls
  * 4. Wall-band edge density & bright-opening segmentation to infer window zones
+ * 5. Annotated visual overlay preview (mint bounding box + orange window markers)
  */
 export async function analyzeFloorPlanImage(file: File): Promise<CvDetectionResult> {
   const dataUrl = await new Promise<string>((resolve, reject) => {
@@ -23,11 +24,10 @@ export async function analyzeFloorPlanImage(file: File): Promise<CvDetectionResu
     el.src = dataUrl;
   });
 
-  // Downscale for crisp fast Sobel processing
-  const maxDim = 240;
+  const maxDim = 280;
   const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-  const w = Math.max(32, Math.round(img.width * scale));
-  const h = Math.max(32, Math.round(img.height * scale));
+  const w = Math.max(40, Math.round(img.width * scale));
+  const h = Math.max(40, Math.round(img.height * scale));
 
   const canvas = document.createElement("canvas");
   canvas.width = w;
@@ -40,23 +40,38 @@ export async function analyzeFloorPlanImage(file: File): Promise<CvDetectionResu
   ctx.drawImage(img, 0, 0, w, h);
 
   const imgData = ctx.getImageData(0, 0, w, h).data;
-  const gray = new Float32Array(w * h);
+  const rawGray = new Float32Array(w * h);
+  let gMin = 255;
+  let gMax = 0;
+  let colorSatSum = 0;
+  let whiteBgCount = 0;
+
   for (let i = 0; i < w * h; i++) {
     const r = imgData[i * 4];
     const g = imgData[i * 4 + 1];
     const b = imgData[i * 4 + 2];
-    gray[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+    const v = 0.299 * r + 0.587 * g + 0.114 * b;
+    rawGray[i] = v;
+    if (v < gMin) gMin = v;
+    if (v > gMax) gMax = v;
+    const chMax = Math.max(r, g, b);
+    const chMin = Math.min(r, g, b);
+    colorSatSum += chMax - chMin;
+    if (v > 225) whiteBgCount++;
+  }
+  const avgColorSpread = colorSatSum / (w * h);
+  const whiteBgRatio = whiteBgCount / (w * h);
+
+  // Adaptive contrast normalization for low-contrast / photo uploads
+  const span = Math.max(20, gMax - gMin);
+  const gray = new Float32Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    gray[i] = ((rawGray[i] - gMin) / span) * 255;
   }
 
-  // Sobel edge magnitude
+  // 3x3 Sobel edge magnitude
   const edges = new Float32Array(w * h);
-  let strongEdgeCount = 0;
-  let minX = w;
-  let maxX = 0;
-  let minY = h;
-  let maxY = 0;
-
-  const threshold = 95;
+  let maxMag = 0;
   for (let y = 1; y < h - 1; y++) {
     for (let x = 1; x < w - 1; x++) {
       const idx = y * w + x;
@@ -69,7 +84,21 @@ export async function analyzeFloorPlanImage(file: File): Promise<CvDetectionResu
         gray[idx + w - 1] + 2 * gray[idx + w] + gray[idx + w + 1];
       const mag = Math.sqrt(gx * gx + gy * gy);
       edges[idx] = mag;
-      if (mag > threshold) {
+      if (mag > maxMag) maxMag = mag;
+    }
+  }
+
+  // Adaptive threshold based on peak Sobel magnitude (clamped for stability)
+  const threshold = Math.max(55, Math.min(130, maxMag * 0.28));
+  let strongEdgeCount = 0;
+  let minX = w;
+  let maxX = 0;
+  let minY = h;
+  let maxY = 0;
+
+  for (let y = 2; y < h - 2; y++) {
+    for (let x = 2; x < w - 2; x++) {
+      if (edges[y * w + x] > threshold) {
         strongEdgeCount++;
         if (x < minX) minX = x;
         if (x > maxX) maxX = x;
@@ -79,15 +108,14 @@ export async function analyzeFloorPlanImage(file: File): Promise<CvDetectionResu
     }
   }
 
-  // Fallback bounds if blank/low-contrast upload
-  if (maxX <= minX + 10 || maxY <= minY + 10) {
+  if (maxX <= minX + 12 || maxY <= minY + 12) {
     minX = Math.round(w * 0.08);
     maxX = Math.round(w * 0.92);
     minY = Math.round(h * 0.08);
     maxY = Math.round(h * 0.92);
   }
 
-  const band = Math.max(4, Math.round(Math.min(maxX - minX, maxY - minY) * 0.09));
+  const band = Math.max(5, Math.round(Math.min(maxX - minX, maxY - minY) * 0.09));
 
   const avgEdgeInRect = (x0: number, y0: number, x1: number, y1: number) => {
     let sum = 0;
@@ -108,7 +136,6 @@ export async function analyzeFloorPlanImage(file: File): Promise<CvDetectionResu
     E: avgEdgeInRect(maxX - band, minY, maxX, maxY),
   };
 
-  // Detect bright/open glass-gap segments along each perimeter wall
   const detectOpening = (side: WallSide): WindowSegment | null => {
     const steps = 16;
     let bestStart = 0;
@@ -145,7 +172,7 @@ export async function analyzeFloorPlanImage(file: File): Promise<CvDetectionResu
         }
       }
       const meanBright = cnt > 0 ? brightSum / cnt : 0;
-      if (meanBright > 185) {
+      if (meanBright > 180) {
         if (curLen === 0) curStart = s;
         curLen++;
         if (curLen > bestLen) {
@@ -175,7 +202,6 @@ export async function analyzeFloorPlanImage(file: File): Promise<CvDetectionResu
     const win = detectOpening(side);
     if (win) detectedWindows.push(win);
   }
-  // Ensure at least one adjustable West glazing segment exists if plan is solid dark borders
   if (detectedWindows.length === 0) {
     detectedWindows.push({
       id: "cv-win-W-fallback",
@@ -187,12 +213,75 @@ export async function analyzeFloorPlanImage(file: File): Promise<CvDetectionResu
     });
   }
 
+  // Draw visual CV edge & opening overlay onto preview canvas!
+  const overlayCanvas = document.createElement("canvas");
+  overlayCanvas.width = w;
+  overlayCanvas.height = h;
+  const octx = overlayCanvas.getContext("2d");
+  let previewDataUrl = dataUrl;
+
+  if (octx) {
+    octx.drawImage(canvas, 0, 0);
+    // Faint dark wash so neon CV lines pop!
+    octx.fillStyle = "rgba(30, 11, 75, 0.25)";
+    octx.fillRect(0, 0, w, h);
+
+    // Highlight strong Sobel wall pixels in cyan-mint
+    const ovData = octx.getImageData(0, 0, w, h);
+    for (let i = 0; i < w * h; i++) {
+      if (edges[i] > threshold) {
+        ovData.data[i * 4] = 47;      // #2fbf86 mint
+        ovData.data[i * 4 + 1] = 191;
+        ovData.data[i * 4 + 2] = 134;
+        ovData.data[i * 4 + 3] = 255;
+      }
+    }
+    octx.putImageData(ovData, 0, 0);
+
+    // Room bounding box in gold
+    octx.strokeStyle = "#ffd76a";
+    octx.lineWidth = 3;
+    octx.setLineDash([6, 4]);
+    octx.strokeRect(minX, minY, maxX - minX, maxY - minY);
+    octx.setLineDash([]);
+
+    // Highlight detected window zones in bright coral-pink
+    octx.strokeStyle = "#ff4f7b";
+    octx.lineWidth = 6;
+    octx.lineCap = "round";
+    for (const win of detectedWindows) {
+      octx.beginPath();
+      if (win.wall === "N") {
+        octx.moveTo(minX + win.startRatio * (maxX - minX), minY);
+        octx.lineTo(minX + win.endRatio * (maxX - minX), minY);
+      } else if (win.wall === "S") {
+        octx.moveTo(minX + win.startRatio * (maxX - minX), maxY);
+        octx.lineTo(minX + win.endRatio * (maxX - minX), maxY);
+      } else if (win.wall === "W") {
+        octx.moveTo(minX, minY + win.startRatio * (maxY - minY));
+        octx.lineTo(minX, minY + win.endRatio * (maxY - minY));
+      } else {
+        octx.moveTo(maxX, minY + win.startRatio * (maxY - minY));
+        octx.lineTo(maxX, minY + win.endRatio * (maxY - minY));
+      }
+      octx.stroke();
+    }
+
+    previewDataUrl = overlayCanvas.toDataURL("image/png");
+  }
+
   const edgeDensity = Math.round((strongEdgeCount / (w * h)) * 1000) / 10;
+
+  // Heuristic: real photos tend to have lots of colorful mid-tones, low white paper background,
+  // or very noisy/high edge density compared to clean 2D top-down architectural floor plans.
+  const looksLikePhoto =
+    edgeDensity > 24 || (avgColorSpread > 28 && whiteBgRatio < 0.35);
 
   return {
     imageWidth: img.width,
     imageHeight: img.height,
     edgeDensity,
+    looksLikePhoto,
     bounds: {
       x: Math.round((minX / w) * 100) / 100,
       y: Math.round((minY / h) * 100) / 100,
@@ -201,7 +290,7 @@ export async function analyzeFloorPlanImage(file: File): Promise<CvDetectionResu
     },
     detectedWalls,
     detectedWindows: detectedWindows.slice(0, 3),
-    summary: `Analyzed ${img.width}×${img.height}px locally (Sobel edge density ${edgeDensity}%). Detected ${detectedWindows.length} likely window/opening zone(s).`,
-    previewDataUrl: dataUrl,
+    summary: `Scanned ${img.width}×${img.height}px locally (adaptive Sobel ${edgeDensity}% edges). Green = walls, Gold = room box, Coral = ${detectedWindows.length} window opening(s).`,
+    previewDataUrl,
   };
 }

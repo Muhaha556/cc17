@@ -1,10 +1,30 @@
-﻿node_modules/
-.next/
-dist/
-build/
+﻿# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+
+# local env files (NEVER commit secrets!)
 .env
 .env.local
-.env.*
-backend/
-.DS_Store
-*.log
+.env*.local
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

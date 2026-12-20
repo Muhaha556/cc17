@@ -12,7 +12,7 @@ import {
   YAxis,
 } from "recharts";
 import { CloudSun, MapPin, Wifi, WifiOff } from "lucide-react";
-import { THAI_PROVINCES } from "@/data/presets";
+import { THAI_PROVINCE_GROUPS } from "@/data/presets";
 import type { Language, SimulationMetrics, WeatherForecast } from "@/lib/types";
 import { UI_COPY } from "@/lib/i18n";
 
@@ -58,10 +58,17 @@ export function DemandCurveChart({
               aria-label={t.provinceLabel}
               className="rounded-full border-[2.5px] border-ink bg-white py-1 pl-8 pr-3 text-xs font-bold text-ink shadow-neo-sm"
             >
-              {THAI_PROVINCES.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {lang === "th" ? p.nameTh : p.nameEn}
-                </option>
+              {THAI_PROVINCE_GROUPS.map((group) => (
+                <optgroup
+                  key={group.regionEn}
+                  label={lang === "th" ? group.regionTh : group.regionEn}
+                >
+                  {group.provinces.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {lang === "th" ? p.nameTh : p.nameEn}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </div>

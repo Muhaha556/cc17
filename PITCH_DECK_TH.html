@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SunTrap AI — สไลด์นำเสนอ Click Camp 17</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Prompt:wght@400;500;600;700;800&family=Unbounded:wght@800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1e0b4b;
+      --gold: #ffd76a;
+      --gold-deep: #ffb547;
+      --mint: #2fbf86;
+      --mint-soft: #d9f7ea;
+      --sky: #86d4ff;
+      --pink: #ff8ae2;
+      --peak: #ff4f7b;
+      --orange: #ff9d4d;
+      --lilac: #e4cdf8;
+      --soft: #f3e9fd;
+      --paper: #faf7fb;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Prompt", system-ui, sans-serif;
+      color: var(--ink);
+      background-color: #45208f;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(255, 138, 226, 0.34), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(226, 180, 255, 0.25), transparent 34%),
+        radial-gradient(rgba(255, 255, 255, 0.12) 1.5px, transparent 1.5px),
+        linear-gradient(170deg, #a463f2 0%, #7a45cf 32%, #5b2bb5 66%, #45208f 100%);
+      background-size: auto, auto, 22px 22px, auto;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .deck {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      background: var(--paper);
+      border: 4px solid var(--ink);
+      border-radius: 26px;
+      box-shadow: 10px 10px 0 var(--ink);
+      overflow: hidden;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .slide.active { display: flex; }
+
+    .ribbon {
+      border-bottom: 3px solid var(--ink);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .slide-body {
+      flex: 1;
+      padding: 32px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .kicker {
+      display: inline-block;
+      width: fit-content;
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 3px solid var(--ink);
+      background: var(--pink);
+      font-family: "Unbounded", "Prompt", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-1deg);
+    }
+
+    h1.hero-title {
+      font-family: "Unbounded", "Prompt", sans-serif;
+      font-size: clamp(36px, 5vw, 62px);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--gold);
+      -webkit-text-stroke: 2px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 3px 3px 0 #c45a1f, 6px 6px 0 var(--ink);
+      transform: skewX(-3deg);
+    }
+
+    h2.slide-title {
+      font-family: "Prompt", sans-serif;
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .lead {
+      font-size: clamp(16px, 1.6vw, 21px);
+      font-weight: 500;
+      line-height: 1.5;
+      color: #3d1a85;
+      max-width: 820px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 5px 5px 0 var(--ink);
+    }
+    .card.gold { background: #fff3c9; }
+    .card.mint { background: var(--mint-soft); }
+    .card.sky  { background: #e3f5ff; }
+    .card.pink { background: #ffe6f8; }
+    .card.red  { background: #ffe3ea; }
+    .card.lilac { background: var(--soft); }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .card p, .card li {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #2a0f63;
+      font-weight: 500;
+    }
+    .card ul { padding-left: 18px; margin-top: 6px; }
+
+    .big-num {
+      font-family: "Unbounded", "Prompt", sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 800;
+      font-size: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 2px 8px;
+      background: var(--white);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 5px 5px 0 var(--ink);
+      font-size: 13.5px;
+    }
+    th, td {
+      border-bottom: 2px solid var(--ink);
+      padding: 11px 14px;
+      text-align: left;
+    }
+    th { background: var(--gold); font-weight: 800; }
+    tr:last-child td { border-bottom: none; }
+
+    .flow-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+    .arrow {
+      font-family: "Unbounded", sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--peak);
+    }
+
+    .notes-box {
+      position: fixed;
+      bottom: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(960px, 92vw);
+      background: #1e0b4b;
+      color: #ffd76a;
+      border: 3px solid #ffd76a;
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: none;
+      z-index: 30;
+    }
+    .notes-box.show { display: block; }
+
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .btn {
+      font-family: "Prompt", sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 3px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 0 4px 0 var(--ink);
+      cursor: pointer;
+    }
+    .btn.gold { background: linear-gradient(180deg, #ffe27a 0%, #ffb547 100%); }
+    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+    .counter {
+      background: var(--ink);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    @media print {
+      body { background: none; padding: 0; }
+      .controls, .notes-box { display: none !important; }
+      .deck { max-width: none; aspect-ratio: auto; }
+      .slide {
+        display: flex !important;
+        width: 100vw;
+        height: 100vh;
+        border-radius: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- SLIDE 1: COVER -->
+    <section class="slide active" data-note="เปิดด้วยประโยคสั้นๆ: แดดบ่ายทำให้คนไทยเปิดแอร์หนักขึ้น ค่าไฟพุ่ง และกฟผ.ต้องปั่นไฟเพิ่มช่วง 13:00–16:00 น. วันนี้เรามี SunTrap AI ที่ให้เห็นภาพชัดและแก้ได้ใน 1 คลิก">
+      <div class="ribbon" style="background: var(--gold);">
+        <span>CLICK CAMP 17 MINI HACKATHON · AI TRACK</span>
+        <span class="mono">01 / 08</span>
+      </div>
+      <div class="slide-body" style="background: linear-gradient(145deg, #5b2bb5 0%, #2a0f63 100%); color: white;">
+        <span class="kicker">SUSTAINABLE ENERGY FOR THE FUTURE</span>
+        <h1 class="hero-title">SunTrap AI</h1>
+        <p class="lead" style="color: #faf7fb; font-size: 24px; font-weight: 700;">
+          มองเห็นจุดที่แดดบ่ายทำห้องร้อน<br/>
+          และลดค่าไฟช่วงพีคได้จริงใน <span style="color: var(--gold);">1 คลิก</span>
+        </p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:8px;">
+          <span class="badge" style="background: var(--mint); color: white; font-size: 13px; padding: 6px 12px;">ใช้ข้อมูล CSV กฟผ. จริง 3 ไฟล์</span>
+          <span class="badge" style="background: var(--sky); font-size: 13px; padding: 6px 12px;">Open-Meteo อากาศสด</span>
+          <span class="badge" style="background: var(--gold); font-size: 13px; padding: 6px 12px;">Supabase Postgres จริง</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: PROBLEM -->
+    <section class="slide" data-note="อธิบายลูกโซ่สั้นๆ 4 กล่อง: ปัญหาไม่ได้อยู่ที่คนเปิดแอร์อย่างเดียว แต่อยู่ที่กระจกรับแดดบ่าย ทำให้แอร์ทำงานหนักช่วง 13:00–16:00 น. พอดีกับช่วงพีคของประเทศ">
+      <div class="ribbon" style="background: var(--peak); color: white;">
+        <span>ปัญหาที่เราแก้</span>
+        <span class="mono">02 / 08</span>
+      </div>
+      <div class="slide-body">
+        <span class="kicker">THE CHAIN REACTION</span>
+        <h2 class="slide-title">ทำไมค่าไฟไทยพุ่งทุกบ่าย 13:00–16:00 น.?</h2>
+        <div class="flow-row" style="margin-top: 8px;">
+          <div class="card gold">
+            <div class="big-num">1</div>
+            <h3>แดดบ่ายส่องตรง</h3>
+            <p>กระจกฝั่งตะวันตกและใต้รับความร้อนสะสมเข้าห้องเต็มๆ</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="card red">
+            <div class="big-num">2</div>
+            <h3>แอร์เร่งสุดกำลัง</h3>
+            <p>คนไทยเปิดแอร์พร้อมกันทั่วประเทศช่วงบ่ายโมงถึงสี่โมง</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="card pink">
+            <div class="big-num">3</div>
+            <h3>ค่าไฟบานปลาย</h3>
+            <p>พีคโหลดขึ้นสูงทั้งบิลรายบ้าน และภาระผลิตไฟของ กฟผ.</p>
+          </div>
+          <div class="arrow">→</div>
+          <div class="card lilac">
+            <div class="big-num">4</div>
+            <h3>CO₂ เพิ่มขึ้น</h3>
+            <p>โรงไฟฟ้าต้องเดินเครื่องสำรองเพิ่มเพื่อรับยอดพีค</p>
+          </div>
+        </div>
+        <div class="card" style="background: var(--ink); color: var(--gold); margin-top: 6px;">
+          <p style="color: white; font-size: 16px;">
+            <strong style="color: var(--gold);">จุดติดขัดตอนนี้:</strong> เครื่องมือคำนวณที่มีอยู่เป็นฟอร์มกรอกตัวเลขยาวๆ — คนทั่วไปดูไม่ออกว่า <strong style="color: var(--sky);">หน้าต่างบานไหน</strong> คือตัวการทำห้องร้อน
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: SOLUTION -->
+    <section class="slide" data-note="จุดขายของเราคือ เปิดเว็บมาปุ๊บ เห็นห้องร้อนทันที ไม่ต้องสมัครสมาชิก ไม่ต้องกรอกฟอร์มยาว 10 ช่อง แค่เลื่อนเวลา หมุนเข็มทิศ แล้วกดเปิดมาตรการ">
+      <div class="ribbon" style="background: var(--sky);">
+        <span>ทางออก: SUNTRAP AI</span>
+        <span class="mono">03 / 08</span>
+      </div>
+      <div class="slide-body">
+        <span class="kicker">OPEN &amp; SEE INSTANTLY</span>
+        <h2 class="slide-title">เปลี่ยนฟอร์มน่าเบื่อ เป็นสตูดิโอผังห้องที่เล่นได้จริง</h2>
+        <div class="grid-3">
+          <div class="card sky">
+            <h3>1. ผังห้อง 2 มิติ + แดดสด</h3>
+            <p>เลือกห้องตัวอย่างไทย 4 แบบ (คอนโด ทาวน์เฮาส์ ห้องเรียนศาลายา คาเฟ่) หรือ <strong>อัปโหลดผัง PNG/JPG</strong> ให้ CV สแกนผนังและหน้าต่างในเครื่องได้เลย</p>
+          </div>
+          <div class="card gold">
+            <h3>2. เลื่อนเวลา &amp; หมุนเข็มทิศ</h3>
+            <p>ลากสไลเดอร์เวลา 06:00–18:00 น. และหมุนทิศ 0°–360° ดูลำแสงแดดและค่า <span class="badge">kW</span> ที่ไหลเข้าหน้าต่างแต่ละบานแบบทันที</p>
+          </div>
+          <div class="card mint">
+            <h3>3. กดแก้ 1 คลิก เห็นผลก่อน–หลัง</h3>
+            <p>เปิด/ปิด ฟิล์มกันความร้อน, ม่านทึบ, แอร์เบอร์ 5 อินเวอร์เตอร์ และตาราง Pre-Cool — แผนที่สีแดงเปลี่ยนเป็นสีมิ้นต์ทันที</p>
+          </div>
+        </div>
+        <div class="card lilac">
+          <p style="font-size: 15px;"><strong>ข้อดีสำหรับผู้ใช้จริง:</strong> ใช้งานได้ทันทีโดยไม่ต้องอัปโหลดข้อมูลส่วนตัวขึ้นเซิร์ฟเวอร์ (CV ทำงานในเบราว์เซอร์ 100%) และมีผู้ช่วย <strong>Ask AI</strong> เป็นปุ่มเล็กมุมขวา ไม่รกหน้าจอหลัก</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: REAL EGAT DATA -->
+    <section class="slide" data-note="บอกกรรมการชัดๆ ว่าเราตรวจไฟล์ CSV กฟผ. ทั้ง 4 ไฟล์แล้ว เลือกใช้จริง 3 ไฟล์ และตัด idea4 ออกเพราะลิงก์ซ้ำกับ idea1 ทั้ง 141 รายการ (100%) นี่แสดงว่าเราเช็กข้อมูลจริง ไม่ได้เดา">
+      <div class="ribbon" style="background: var(--gold);">
+        <span>ข้อมูลจริงจาก กฟผ. (EGAT CSV)</span>
+        <span class="mono">04 / 08</span>
+      </div>
+      <div class="slide-body">
+        <span class="kicker">NO FAKE NUMBERS</span>
+        <h2 class="slide-title">ทุกตัวเลขในเว็บ ดึงจาก CSV ของ กฟผ. จริง</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>ไฟล์ CSV</th>
+              <th>จำนวนแถว</th>
+              <th>เอาไปใช้ทำอะไรใน SunTrap AI</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono">idea1-energy-saving-assistant.csv</span></td>
+              <td>1,038 แถว</td>
+              <td>คัดกรองเป็น <strong>24 บทความ</strong> เรื่องล้างแอร์, เปิด 26°C+พัดลม, ม่าน/ฟิล์ม พร้อมลิงก์ต้นฉบับ กฟผ.</td>
+            </tr>
+            <tr>
+              <td><span class="mono">idea2-electricity-usage-agent.csv</span></td>
+              <td>390 แถว</td>
+              <td>ดึงรุ่น <strong>แอร์ฉลากเบอร์ 5</strong> ตัวจริง 7 ช่วง BTU (เช่น MITSUBISHI HEAVY, SAIJO DENKI) พร้อมยอดประหยัดจริง</td>
+            </tr>
+            <tr>
+              <td><span class="mono">idea3-carbon-footprint.csv</span></td>
+              <td>158 แถว</td>
+              <td>ค่าคาร์บอน <strong>0.475 kgCO₂eq/kWh</strong>, ค่าไฟอ้างอิง <strong>5.0 บาท/kWh</strong> และกำลังวัตต์แอร์ <strong>130 รูปแบบ</strong></td>
+            </tr>
+            <tr style="background: #f3e9fd;">
+              <td><span class="mono">idea4-kids-clean-energy-chatbot.csv</span></td>
+              <td>234 แถว</td>
+              <td><strong>ไม่นำเข้าซ้ำ</strong> — ตรวจสอบแล้วลิงก์ทั้ง 141 URL ซ้ำกับ <span class="mono">idea1</span> 100%</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: 13px; color: #3d1a85; font-weight: 600;">
+          * แหล่งที่มา: gls.egat.co.th/knowledge · labelno5.egat.co.th · gls.egat.co.th/calculator (ไฟล์จริงอยู่ใน <span class="mono">/public/data/</span> เปิดดาวน์โหลดตรวจได้)
+        </p>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: HOW THE TECH WORKS (SIMPLE) -->
+    <section class="slide" data-note="อธิบายแบบเด็กประถมเข้าใจได้: หน้าเว็บเหมือนห้องทดลอง หลังบ้านคือ Supabase เป็นตู้เก็บของ ส่วน Open-Meteo เป็นกรมอุตุฯ ที่บอกอากาศร้อนวันนี้ ถ้าเน็ตหลุดก็มีแผนสำรองไม่พัง">
+      <div class="ribbon" style="background: var(--mint); color: white;">
+        <span>เบื้องหลังระบบ (เข้าใจง่าย)</span>
+        <span class="mono">05 / 08</span>
+      </div>
+      <div class="slide-body">
+        <span class="kicker">HOW IT ACTUALLY WORKS</span>
+        <h2 class="slide-title">วางระบบเรียบง่าย ใช้งานได้จริง ไม่ล่มกลางเวที</h2>
+        <div class="grid-2">
+          <div class="card sky">
+            <h3>หน้าเว็บ (Next.js + Tailwind + TypeScript)</h3>
+            <ul>
+              <li>คำนวณมุมแดดและโหลดหน้าต่างด้วยโค้ดจริงในเบราว์เซอร์</li>
+              <li><strong>CV สแกนผังห้อง:</strong> HTML5 Canvas + Sobel edge detection (เขียว=ผนัง, ทอง=กรอบ, ชมพู=หน้าต่าง)</li>
+              <li>สลับ <strong>Dark/Light Mode</strong>, <strong>Zoom 90–125%</strong>, และ <strong>EN/ไทย</strong></li>
+            </ul>
+          </div>
+          <div class="card mint">
+            <h3>ฐานข้อมูลจริง (Supabase Postgres 17)</h3>
+            <ul>
+              <li>เก็บข้อมูล กฟผ. ครบ <strong>4 ตาราง</strong> (อ่านอย่างเดียว)</li>
+              <li>ตาราง <strong>room_simulations</strong>: กดบันทึกแล้วได้ลิงก์แชร์ <span class="badge">?sim=CODE</span></li>
+              <li>ตาราง <strong>simulation_feedback</strong>: ส่งคะแนน/คอมเมนต์ได้ (Write-only)</li>
+              <li>เปิด <strong>RLS ครบทั้ง 6 ตาราง</strong> — ตรวจ Security Advisor ได้ <strong>0 ข้อเตือน</strong></li>
+            </ul>
+          </div>
+          <div class="card gold">
+            <h3>อากาศจริง (Open-Meteo API)</h3>
+            <p>ดึงอุณหภูมิรายชั่วโมงจริงของ 5 จังหวัด (นครปฐม/ศาลายา, กรุงเทพฯ, เชียงใหม่, ภูเก็ต, ขอนแก่น) ฟรีไม่ต้องใช้ Key — ถ้าเน็ตหลุดสลับเป็นโปรไฟล์อากาศร้อนไทยอัตโนมัติ</p>
+          </div>
+          <div class="card pink">
+            <h3>Ask AI (ทำงานได้แม้ไม่มี API Key)</h3>
+            <p>มี endpoint <span class="mono">/api/agent</span> ที่เชื่อม OpenAI ได้ทันทีถ้าใส่ Key ในเซิร์ฟเวอร์ — ถ้าไม่ใส่ จะตอบจาก <strong>ชุดข้อมูล กฟผ. จริงในเครื่อง</strong> ไม่มั่วเลข ไม่ค้าง</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: REAL IMPACT NUMBERS -->
+    <section class="slide" data-note="เน้นตัวเลขจริงจาก CSV กฟผ. เลยครับ ไม่ต้องปั้นเลข! แอร์ Fixed Speed ไม่มีดาว 12,000 BTU กินไฟ 911W พอเปลี่ยนเป็น 5 ดาว Inverter เหลือ 489W ลดลง 46% และถ้าขยายเป็น 10,000 ห้อง คูณได้เลย">
+      <div class="ribbon" style="background: var(--pink);">
+        <span>ตัวเลขจริงจากชุดข้อมูล กฟผ.</span>
+        <span class="mono">06 / 08</span>
+      </div>
+      <div class="slide-body">
+        <span class="kicker">REAL MATH · ZERO GUESSWORK</span>
+        <h2 class="slide-title">เปลี่ยนแค่ชนิดแอร์ + ลดแดดบ่าย ลดไฟได้แค่ไหน?</h2>
+        <div class="grid-3">
+          <div class="card red">
+            <span class="badge">idea3 · 9,000 BTU</span>
+            <div class="big-num" style="margin-top:8px; color: var(--peak);">-46%</div>
+            <p><strong>683W → 366W</strong><br/>Fixed ไม่มีดาว → Inverter เบอร์ 5 5 ดาว</p>
+          </div>
+          <div class="card gold">
+            <span class="badge">idea3 · 12,000 BTU</span>
+            <div class="big-num" style="margin-top:8px;">-46%</div>
+            <p><strong>911W → 489W</strong><br/>รุ่นแนะนำ (idea2):<br/><span class="mono" style="font-size:11px;">SRK13ZSXS-WF1</span></p>
+          </div>
+          <div class="card mint">
+            <span class="badge">idea2 · เฉลี่ย n=9</span>
+            <div class="big-num" style="margin-top:8px; color: #167a53;">฿4,318</div>
+            <p>ประหยัดต่อปี/เครื่อง<br/><strong>863.7 kWh/ปี · 410.2 kgCO₂/ปี</strong></p>
+          </div>
+        </div>
+        <div class="card sky" style="display:flex; align-items:center; justify-content:space-between; gap:20px;">
+          <div>
+            <h3>ขยายผลระดับประเทศ (Impact Scale Calculator)</h3>
+            <p>ในเว็บมีปุ่มคูณผลประหยัดจริงจาก <strong>1 → 1,000 → 10,000 → 100,000 อาคาร</strong><br/>ใช้ตัวคูณจริงจาก กฟผ. (<span class="mono">0.475 kgCO₂eq/kWh</span> · <span class="mono">5.0 บาท/kWh</span>)</p>
+          </div>
+          <div class="badge" style="background: var(--gold); font-size: 16px; padding: 10px 16px; white-space: nowrap;">10,000 ห้อง</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: HONEST LIMITS & NEXT STEPS -->
+    <section class="slide" data-note="บอกข้อจำกัดอย่างตรงไปตรงมา กรรมการชอบความจริงใจครับ: ราคากล่องฟิล์ม/ม่าน/แอร์เป็นค่าประมาณตลาด เพราะ CSV กฟผ. ไม่มีราคาขาย และการคำนวณเป็นโมเดลโซนเดียวเพื่อดูเทียบก่อน–หลัง">
+      <div class="ribbon" style="background: var(--soft);">
+        <span>ความโปร่งใส &amp; แผนต่อยอด</span>
+        <span class="mono">07 / 08</span>
+      </div>
+      <div class="slide-body">
+        <span class="kicker">HONEST SCOPE</span>
+        <h2 class="slide-title">ข้อจำกัดที่บอกตรงๆ และสิ่งที่ทำต่อได้</h2>
+        <div class="grid-2">
+          <div class="card red">
+            <h3>ข้อจำกัดในเวอร์ชันแฮกกาธอน</h3>
+            <ul>
+              <li><strong>ราคาสินค้า/ค่าติดตั้ง:</strong> ใช้ค่าประมาณตลาดไทย เพราะไฟล์ CSV กฟผ. ไม่มีราคาขายปลีก</li>
+              <li><strong>โมเดลความร้อน:</strong> คำนวณโซนเดียวเพื่อเปรียบเทียบก่อน–หลัง ไม่ใช่ผลรับรองวิศวกรรมระดับ EnergyPlus</li>
+              <li><strong>AI Helper:</strong> ตอบด้วยตรรกะอิง CSV กฟผ. (เปิดใช้ LLM เต็มรูปแบบได้ทันทีเมื่อใส่ API Key)</li>
+            </ul>
+          </div>
+          <div class="card mint">
+            <h3>สิ่งที่พร้อมพัฒนาต่อทันที</h3>
+            <ul>
+              <li>เชื่อมข้อมูลฉลากเบอร์ 5 อัตโนมัติครบทุกหมวด (ตู้เย็น, พัดลม, ฟิล์ม, ม่าน)</li>
+              <li>ยกระดับ CV เป็นโมเดลตรวจจับหน้าต่างจากภาพถ่ายจริง</li>
+              <li>เชื่อมกับโปรแกรมช่วยลดพีคของ กฟผ. หรือระบบนิติบุคคลคอนโด</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: LIVE DEMO & CLOSE -->
+    <section class="slide" data-note="สลับไปหน้าเว็บจริง localhost:3001 แล้วทำตาม 3 ขั้นตอนนี้เลยครับ: 1) กด Play หรือลากเวลา/เข็มทิศ 2) เปิดมาตรการทั้ง 4 ตัวให้สีแดงกลายเป็นมิ้นต์ 3) กด Save & Share หรือ Ask AI + Scale 10,000x">
+      <div class="ribbon" style="background: var(--gold);">
+        <span>สาธิตสด (LIVE DEMO) &amp; Q&amp;A</span>
+        <span class="mono">08 / 08</span>
+      </div>
+      <div class="slide-body" style="background: linear-gradient(145deg, #2a0f63 0%, #45208f 100%); color: white;">
+        <span class="kicker">3-STEP LIVE DEMO</span>
+        <h2 class="slide-title" style="color: var(--gold);">ดูของจริงที่ <span class="mono" style="font-size: 28px; color: var(--sky);">localhost:3001</span></h2>
+        <div class="grid-3">
+          <div class="card gold">
+            <div class="big-num">01</div>
+            <h3>โชว์จุดแดดบ่าย</h3>
+            <p>เปิดคอนโดกรุงเทพฯ เวลา 14:30 น. ลากเวลาและหมุนเข็มทิศ</p>
+          </div>
+          <div class="card mint">
+            <div class="big-num">02</div>
+            <h3>กดลดความร้อน</h3>
+            <p>เปิดทั้ง 4 สวิตช์ ดูกราฟ 13:00–16:00 น. ยุบลงทันที</p>
+          </div>
+          <div class="card sky">
+            <div class="big-num">03</div>
+            <h3>บันทึก &amp; ขยายผล</h3>
+            <p>กด <strong>10,000×</strong> · <strong>Ask AI</strong> · <strong>Save &amp; Share</strong> ลง Supabase จริง</p>
+          </div>
+        </div>
+        <p style="font-size: 20px; font-weight: 700; color: white; margin-top: 6px;">
+          “แดดบ่ายมาทุกวัน — แค่เห็นให้ชัด ก็ลดค่าไฟได้ก่อนบิลจะมา”
+        </p>
+      </div>
+    </section>
+  </div>
+
+  <div id="notesBox" class="notes-box"></div>
+
+  <div class="controls">
+    <button class="btn" id="prevBtn">← ก่อนหน้า</button>
+    <span class="counter" id="counter">1 / 8</span>
+    <button class="btn gold" id="nextBtn">ถัดไป →</button>
+    <button class="btn" id="notesBtn">โน้ตพูด (N)</button>
+    <button class="btn" onclick="window.print()">พิมพ์ / PDF</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const counter = document.getElementById('counter');
+    const notesBox = document.getElementById('notesBox');
+    let idx = 0;
+    let showNotes = false;
+
+    function render() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+      notesBox.textContent = 'บทพูด: ' + (slides[idx].dataset.note || '');
+      notesBox.classList.toggle('show', showNotes);
+    }
+
+    document.getElementById('prevBtn').onclick = () => { idx = Math.max(0, idx - 1); render(); };
+    document.getElementById('nextBtn').onclick = () => { idx = Math.min(slides.length - 1, idx + 1); render(); };
+    document.getElementById('notesBtn').onclick = () => { showNotes = !showNotes; render(); };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); idx = Math.min(slides.length - 1, idx + 1); render(); }
+      if (e.key === 'ArrowLeft') { idx = Math.max(0, idx - 1); render(); }
+      if (e.key.toLowerCase() === 'n') { showNotes = !showNotes; render(); }
+    });
+
+    render();
+  </script>
+</body>
+</html>
